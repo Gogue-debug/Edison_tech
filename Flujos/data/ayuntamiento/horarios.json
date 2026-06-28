@@ -1,0 +1,145 @@
+[
+  {
+    "nombre": "Oficina de Atención al Ciudadano (OAC) — Ajuntament de L'Eliana",
+    "palabras_clave": ["oac", "oficina", "atención al ciudadano", "atención ciudadano", "horario ayuntamiento", "abrir", "abre", "horario", "ayuntamiento", "ayuntament"],
+    "direccion": "Plaza del País Valencià, 3 — 46183 L'Eliana (Valencia)",
+    "horario": {
+      "lunes_viernes": "08:00 a 14:30 h",
+      "sabados_domingos": "Cerrado"
+    },
+    "telefono": "96 275 80 30",
+    "email": "oac@leliana.es",
+    "web": "https://www.leliana.es",
+    "cita_previa": "https://www.leliana.es/va/citaprevia",
+    "observaciones": "Se recomienda cita previa para trámites de Padrón, Urbanismo y Tributos. En festivos locales permanece cerrada."
+  },
+  {
+    "nombre": "Registro General",
+    "palabras_clave": ["registro", "registro general", "presentar documentos", "entregar documentos", "registrar", "registro entrada"],
+    "direccion": "Plaza del País Valencià, 3 — planta baja — 46183 L'Eliana",
+    "horario": {
+      "lunes_viernes": "08:00 a 14:30 h",
+      "sabados_domingos": "Cerrado"
+    },
+    "telefono": "96 275 80 30",
+    "sede_electronica": "https://leliana.sede.dival.es",
+    "observaciones": "También puede presentar documentación por sede electrónica (disponible 24h) o en cualquier registro de la Administración General del Estado."
+  },
+  {
+    "nombre": "Urbanismo y Obras",
+    "palabras_clave": ["urbanismo", "obras", "licencias", "urbanístico", "parcelas", "planeamiento", "horario urbanismo"],
+    "direccion": "C/ Purísima, 12 — 46183 L'Eliana",
+    "horario": {
+      "atencion_presencial": "Con cita previa — llamar al 96 275 80 30 ext. 321/322/323"
+    },
+    "telefono": "96 275 80 30 (ext. 321, 322, 323)",
+    "email": "urbanismo@leliana.es",
+    "responsable": "Vicente Zamora Cervera — Concejal de Urbanismo",
+    "cita_previa": "https://www.leliana.es/va/citaprevia"
+  },
+  {
+    "nombre": "Servicios Sociales",
+    "palabras_clave": ["servicios sociales", "asistente social", "ayudas sociales", "trabajador social", "bienestar social", "horario servicios sociales"],
+    "direccion": "C/ Félix Rodríguez de la Fuente, 4 — L'Eliana",
+    "horario": {
+      "lunes_viernes": "09:00 a 14:00 h",
+      "franja_citas": "09:00 a 10:00 h (franja preferente para concertar citas)"
+    },
+    "telefono_directo": "96 301 33 42",
+    "telefono_centralita": "96 275 80 30 (ext. 331, 333)",
+    "email": "ssapb@leliana.es",
+    "responsable": "Isabel Montaner Borja — Concejala de Bienestar Social",
+    "observaciones": "Atención preferente con cita previa. En situaciones de urgencia social se puede acudir sin cita."
+  },
+  {
+    "nombre": "Biblioteca Pública Municipal (Casa de la Cultura)",
+    "palabras_clave": ["biblioteca", "libros", "préstamo libros", "sala estudio", "horario biblioteca", "casa de la cultura"],
+    "direccion": "C/ General Pastor, 34 — 46183 L'Eliana",
+    "horario": {
+      "lunes_viernes": "09:00 a 14:00 h y 16:00 a 20:00 h",
+      "sabados": "Cerrado (consultar en temporada de exámenes)",
+      "domingos_festivos": "Cerrado"
+    },
+    "horario_agosto": {
+      "lunes": "14:00 a 20:30 h",
+      "martes_viernes": "08:30 a 14:30 h",
+      "dia_15_agosto": "Cerrado"
+    },
+    "telefono": "96 274 23 71",
+    "email": "prestecsbiblioteca@leliana.es",
+    "servicios_digitales": "Ebiblio (ebooks) y Efilm (películas/series) — acceso gratuito con carnet de biblioteca",
+    "observaciones": "Carnet de biblioteca gratuito para vecinos empadronados. Acceso a internet gratuito."
+  },
+  {
+    "nombre": "Polideportivo Municipal",
+    "palabras_clave": ["polideportivo", "deporte", "deportes", "pabellón", "pabellon", "gimnasio", "piscina", "instalaciones deportivas", "horario deportes"],
+    "direccion": "Av. Polideportiu, s/n — L'Eliana",
+    "telefono": "96 274 00 55",
+    "instalaciones": [
+      "Pabellón central y auxiliar",
+      "Pista de atletismo",
+      "Pistas de tenis",
+      "Campos de fútbol (8 y 11)",
+      "Voley playa",
+      "Frontón, trinquet y galotxa",
+      "Gimnasio de musculación",
+      "Sala de judo",
+      "Salas de baile (flamenco, aeróbic)",
+      "Sala de fisioterapia"
+    ],
+    "reservas": "Online en https://leliana.sede.dival.es o llamando al 96 274 00 55",
+    "observaciones": "Contactar directamente para horarios actualizados de cada instalación y actividad."
+  },
+  {
+    "nombre": "Oficina de Residuos / Punto Limpio fijo",
+    "palabras_clave": ["punto limpio", "residuos", "basura especial", "muebles", "electrodomésticos", "escombros", "oficina residuos"],
+    "direccion": "C/ General Pastor, 17 bajo — L'Eliana",
+    "horario": {
+      "lunes_viernes_manana": "09:00 a 14:30 h",
+      "martes_jueves_tarde": "16:00 a 18:30 h"
+    },
+    "telefono": "96 275 80 30 (ext. 331–333)",
+    "residuos_admitidos": [
+      "Electrodomésticos y electrónica (RAEE)",
+      "Residuos domésticos de construcción",
+      "Muebles y enseres",
+      "Pinturas y barnices",
+      "Aceites vegetales y minerales",
+      "Pilas y baterías",
+      "Teléfonos móviles",
+      "Ropa y calzado"
+    ],
+    "observaciones": "Gratuito para vecinos. Existe también un Ecoparque de proximidad 24h en el Aparcamiento de Av. Cortes Valencianes (acceso con tarjeta 'Mi Cuenta Ambiental')."
+  },
+  {
+    "nombre": "Sede Electrónica",
+    "palabras_clave": ["sede electrónica", "online", "internet", "trámite online", "trámite digital", "web ayuntamiento", "sede"],
+    "url": "https://leliana.sede.dival.es",
+    "horario": "Disponible 24 horas, 365 días al año",
+    "acceso": "DNI electrónico, certificado digital o Cl@ve",
+    "tramites_disponibles": [
+      "Alta/modificación padrón municipal",
+      "Certificado de empadronamiento",
+      "Licencias de obras menores y mayores",
+      "Declaración de actividades",
+      "Recursos y alegaciones a multas de tráfico",
+      "Domiciliación y fraccionamiento de tributos",
+      "Solicitud de becas (música, deporte)",
+      "Reserva de instalaciones deportivas",
+      "Registro electrónico general",
+      "Derecho de acceso a información pública",
+      "Quejas y sugerencias"
+    ],
+    "observaciones": "El registro electrónico cierra a las 23:59 h del día hábil correspondiente."
+  },
+  {
+    "nombre": "Policía Local",
+    "palabras_clave": ["policía", "policia", "policía local", "emergencia local", "horario policía"],
+    "direccion": "C/ Purísima, 12 bajo — 46183 L'Eliana",
+    "telefono_directo": "96 274 07 01",
+    "email": "jefaturapolicia@leliana.es",
+    "horario": "24 horas, 365 días al año",
+    "emergencias": "092 (Policía Local) — 112 (emergencias generales)",
+    "observaciones": "La Jefatura atiende reclamaciones y trámites administrativos en horario de oficina."
+  }
+]

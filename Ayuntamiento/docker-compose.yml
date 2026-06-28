@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  db:
+    image: pgvector/pgvector:pg15
+    container_name: ayuntamiento_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ayuntamiento
+      POSTGRES_USER: ayto_user
+      POSTGRES_PASSWORD: ayto_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ayto_user -d ayuntamiento"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

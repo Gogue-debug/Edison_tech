@@ -1,0 +1,7 @@
+# Variables de entorno — NUNCA subir a git
+.env
+.env.*
+*.env
+
+# Excepciones: plantillas de ejemplo sí se pueden subir
+!.env.example

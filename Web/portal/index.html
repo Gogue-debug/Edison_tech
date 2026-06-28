@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Portal de Clientes — Edison Tech</title>
+  <link rel="icon" href="../Logo completo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+</head>
+
+<body class="portal-body">
+
+  <!-- Ambient orbs -->
+  <div class="portal-orb portal-orb-1"></div>
+  <div class="portal-orb portal-orb-2"></div>
+
+  <div class="portal-login-wrap">
+
+    <!-- Loading state (visible mientras se comprueba la sesión) -->
+    <div id="portalLoadingState" class="portal-loading">
+      <div class="portal-spinner"></div>
+      <span>Comprobando sesión...</span>
+    </div>
+
+    <!-- Login card (oculta hasta que se confirme que no hay sesión) -->
+    <div id="portalLoginCard" class="portal-login-card" style="display:none;">
+
+      <img src="../Logo completo.png" alt="Edison Tech" class="portal-login-logo" />
+
+      <h1>Portal de Clientes</h1>
+      <p class="portal-subtitle">
+        Accede al estado en tiempo real de tus proyectos de automatización con Edison Tech.
+      </p>
+
+      <button id="loginBtn" class="btn btn-primary btn-portal-login">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        Acceder a mi portal
+      </button>
+
+      <ul class="portal-features">
+        <li class="portal-feature-item">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Estado y progreso de tus proyectos en tiempo real</span>
+        </li>
+        <li class="portal-feature-item">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Fases, hitos y fechas de entrega</span>
+        </li>
+        <li class="portal-feature-item">
+          <i class="fa-solid fa-comment-dots"></i>
+          <span>Notas y actualizaciones del equipo Edison Tech</span>
+        </li>
+      </ul>
+
+      <div class="portal-divider"><span>¿Problemas para acceder?</span></div>
+
+      <a href="mailto:edisontechcontact@gmail.com" class="portal-back-link">
+        <i class="fa-solid fa-envelope"></i>
+        edisontechcontact@gmail.com
+      </a>
+
+      <br />
+
+      <a href="../index.html" class="portal-back-link" style="margin-top:0.5rem;">
+        <i class="fa-solid fa-arrow-left"></i>
+        Volver al sitio web
+      </a>
+
+      <p class="portal-login-disclaimer">
+        Acceso exclusivo para clientes de Edison Tech. Si aún no tienes cuenta, contacta con nuestro equipo.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Auth0 SPA SDK -->
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+  <!-- Config -->
+  <script src="../js/portal-config.js"></script>
+  <!-- Auth logic -->
+  <script src="../js/portal-auth.js"></script>
+
+  <script>
+    (async () => {
+      const loading = document.getElementById('portalLoadingState');
+      const card    = document.getElementById('portalLoginCard');
+      const loginBtn = document.getElementById('loginBtn');
+
+      try {
+        /* Comprueba si ya hay sesión activa → redirige a dashboard */
+        await redirectIfAuthenticated();
+
+        /* Si llegamos aquí, no hay sesión → mostrar card */
+        loading.style.display = 'none';
+        card.style.display    = 'block';
+
+        /* Botón de login */
+        loginBtn.addEventListener('click', async () => {
+          loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Conectando...';
+          loginBtn.disabled  = true;
+          try {
+            await loginRedirect();
+          } catch (err) {
+            loginBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Acceder a mi portal';
+            loginBtn.disabled  = false;
+          }
+        });
+
+      } catch (err) {
+        console.error('[portal/index] Init error:', err);
+        loading.innerHTML = `
+          <div style="text-align:center;color:rgba(255,255,255,0.5);font-size:0.88rem;">
+            <i class="fa-solid fa-triangle-exclamation" style="color:#fca5a5;font-size:1.5rem;display:block;margin-bottom:0.8rem;"></i>
+            Error al cargar el portal.<br/>
+            <a href="mailto:edisontechcontact@gmail.com" style="color:#C89938;">Contacta con el equipo.</a>
+          </div>`;
+      }
+    })();
+  </script>
+
+</body>
+</html>

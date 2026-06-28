@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="¿Quieres automatizar los procesos de tu empresa? Contacta con Edison Tech y cuéntanos tu reto." />
+  <title>Trabaja con nosotros — Edison Tech</title>
+  <link rel="icon" href="Logo completo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/trabaja.css" />
+</head>
+
+<body>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ══════════════════════════ NAVBAR ══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <img src="Logo completo.png" alt="Edison Tech Logo" id="navLogo" />
+      </a>
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="quienes-somos.html">¿Quiénes somos?</a></li>
+        <li><a href="trabaja-con-nosotros.html" class="navbar-cta active">Trabaja con nosotros</a></li>
+        <li><a href="portal/index.html" class="navbar-portal-link"><i class="fa-solid fa-lock"></i> Portal</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════ HERO ═════════════════════════════════ -->
+  <section class="page-hero circuit-bg">
+    <div class="container" style="position:relative;z-index:2;">
+      <span class="section-label reveal" style="display:block;margin-bottom:0.5rem;">Empieza hoy</span>
+      <h1 class="reveal reveal-delay-1">
+        <span>Automatiza</span> tu empresa
+      </h1>
+      <p class="reveal reveal-delay-2">
+        Cuéntanos qué procesos quieres transformar. Analizamos tu situación de forma
+        gratuita y te proponemos la solución más adecuada.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ FORM SECTION ══════════════════════════ -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-layout">
+
+        <!-- Left: Benefits -->
+        <div class="form-benefits reveal">
+          <span class="section-label">¿Por qué contactarnos?</span>
+          <h2 class="section-title">La primera consulta <span style="color:var(--gold);">es gratis</span></h2>
+          <div class="divider-gold" style="margin-left:0;"></div>
+
+          <ul class="benefits-list">
+            <li>
+              <div class="benefit-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+              <div>
+                <strong>Diagnóstico gratuito</strong>
+                <p>Analizamos tus procesos y te decimos exactamente dónde está la ineficiencia.</p>
+              </div>
+            </li>
+            <li>
+              <div class="benefit-icon"><i class="fa-solid fa-file-invoice"></i></div>
+              <div>
+                <strong>Propuesta a medida</strong>
+                <p>Recibirás una propuesta detallada, sin compromiso y sin letra pequeña.</p>
+              </div>
+            </li>
+            <li>
+              <div class="benefit-icon"><i class="fa-solid fa-bolt"></i></div>
+              <div>
+                <strong>Respuesta en 24h</strong>
+                <p>Nos comprometemos a responderte en menos de 24 horas laborales.</p>
+              </div>
+            </li>
+            <li>
+              <div class="benefit-icon"><i class="fa-solid fa-lock"></i></div>
+              <div>
+                <strong>Confidencialidad total</strong>
+                <p>Tu información está segura. Firmamos NDA si lo necesitas.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="contact-info">
+            <h4>¿Prefieres escribirnos directamente?</h4>
+            <a href="mailto:edisontechcontact@gmail.com" class="contact-email">
+              <i class="fa-solid fa-envelope"></i>
+              edisontechcontact@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="form-wrap reveal reveal-delay-2">
+          <div class="form-card">
+            <div class="form-header">
+              <h3>Cuéntanos tu proyecto</h3>
+              <p>Completa el formulario y te contactamos en menos de 24 horas.</p>
+            </div>
+
+            <!--
+              ╔══════════════════════════════════════════════════════╗
+              ║  INSTRUCCIÓN PARA ACTIVAR EL FORMULARIO:             ║
+              ║                                                      ║
+              ║  1. Regístrate gratis en https://formspree.io        ║
+              ║     con tu email de Gmail corporativo.               ║
+              ║  2. Crea un nuevo formulario y copia tu ID.          ║
+              ║  3. Reemplaza TU_ID_FORMSPREE en la línea de abajo. ║
+              ╚══════════════════════════════════════════════════════╝
+            -->
+            <form
+              id="contactForm"
+              action="https://formspree.io/f/TU_ID_FORMSPREE"
+              method="POST"
+            >
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="empresa">Empresa *</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-building"></i>
+                    <input
+                      type="text"
+                      id="empresa"
+                      name="empresa"
+                      placeholder="Nombre de tu empresa"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="nombre">Nombre de contacto *</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-user"></i>
+                    <input
+                      type="text"
+                      id="nombre"
+                      name="nombre"
+                      placeholder="Tu nombre completo"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email corporativo *</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="tu@empresa.com"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="telefono">Teléfono</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-phone"></i>
+                    <input
+                      type="tel"
+                      id="telefono"
+                      name="telefono"
+                      placeholder="+34 600 000 000"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="sector">Sector / Industria</label>
+                <div class="input-wrap select-wrap">
+                  <i class="fa-solid fa-industry"></i>
+                  <select id="sector" name="sector">
+                    <option value="" disabled selected>Selecciona tu sector</option>
+                    <option>Retail / Comercio</option>
+                    <option>Servicios profesionales</option>
+                    <option>Salud y bienestar</option>
+                    <option>Tecnología</option>
+                    <option>Logística y transporte</option>
+                    <option>Hostelería y turismo</option>
+                    <option>Construcción e ingeniería</option>
+                    <option>Educación</option>
+                    <option>Finanzas y seguros</option>
+                    <option>Otro</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="procesos">¿Qué procesos quieres automatizar? *</label>
+                <div class="input-wrap">
+                  <textarea
+                    id="procesos"
+                    name="procesos"
+                    rows="4"
+                    placeholder="Ej: Gestión de pedidos, atención al cliente, generación de informes, seguimiento de ventas..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="mensaje">Información adicional</label>
+                <div class="input-wrap">
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="3"
+                    placeholder="Cuéntanos el tamaño de tu empresa, retos actuales, presupuesto aproximado o cualquier detalle relevante..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Hidden fields for Formspree -->
+              <input type="hidden" name="_subject" value="Nueva solicitud de automatización — Edison Tech" />
+              <input type="hidden" name="_language" value="es" />
+              <input type="text" name="_gotcha" style="display:none;" />
+
+              <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Enviar solicitud</span>
+              </button>
+
+              <p class="form-disclaimer">
+                <i class="fa-solid fa-lock"></i>
+                Tu información está protegida. Nunca la compartiremos con terceros.
+              </p>
+            </form>
+
+            <!-- Success message (shown via JS after submit) -->
+            <div class="form-success" id="formSuccess">
+              <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <h3>¡Mensaje enviado!</h3>
+              <p>Hemos recibido tu solicitud. Nos pondremos en contacto contigo en menos de 24 horas.</p>
+              <a href="index.html" class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);">
+                <i class="fa-solid fa-house"></i> Volver al inicio
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ PROCESS STEPS (mini) ═══════════════════════════ -->
+  <section class="next-steps">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">¿Qué pasa después?</span>
+        <h2 class="section-title">Nuestro proceso contigo</h2>
+        <div class="divider-gold"></div>
+      </div>
+
+      <div class="next-steps-grid">
+        <div class="ns-card reveal reveal-delay-1">
+          <div class="ns-num">1</div>
+          <i class="fa-solid fa-envelope-open-text"></i>
+          <h3>Recibes confirmación</h3>
+          <p>En minutos recibirás un email de confirmación de que hemos recibido tu solicitud.</p>
+        </div>
+        <div class="ns-arrow reveal reveal-delay-1"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="ns-card reveal reveal-delay-2">
+          <div class="ns-num">2</div>
+          <i class="fa-solid fa-phone"></i>
+          <h3>Llamada de descubrimiento</h3>
+          <p>Te contactamos en menos de 24h para una llamada breve donde entendemos tu situación.</p>
+        </div>
+        <div class="ns-arrow reveal reveal-delay-2"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="ns-card reveal reveal-delay-3">
+          <div class="ns-num">3</div>
+          <i class="fa-solid fa-file-lines"></i>
+          <h3>Propuesta personalizada</h3>
+          <p>Preparamos una propuesta detallada adaptada exactamente a tus procesos y necesidades.</p>
+        </div>
+        <div class="ns-arrow reveal reveal-delay-3"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="ns-card reveal reveal-delay-4">
+          <div class="ns-num">4</div>
+          <i class="fa-solid fa-rocket"></i>
+          <h3>¡Empezamos!</h3>
+          <p>Con tu aprobación, iniciamos la implementación y en semanas ves los primeros resultados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="Logo completo.png" alt="Edison Tech Logo" />
+          <p>Iluminamos tus procesos de negocio mediante soluciones de automatización e inteligencia artificial diseñadas a medida.</p>
+          <div class="social-links" style="margin-top:1.2rem;">
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Páginas</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="quienes-somos.html">¿Quiénes somos?</a></li>
+            <li><a href="trabaja-con-nosotros.html">Trabaja con nosotros</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:edisontechcontact@gmail.com"><i class="fa-solid fa-envelope" style="margin-right:0.4rem;"></i>edisontechcontact@gmail.com</a></li>
+            <li><a href="trabaja-con-nosotros.html"><i class="fa-solid fa-rocket" style="margin-right:0.4rem;"></i>Solicitar automatización</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Edison Tech. Todos los derechos reservados.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Política de privacidad</a>
+          <a href="#">Términos de uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

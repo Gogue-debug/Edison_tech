@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Cinema — The Greatest Films</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #f5c518;
+      --gold-dark: #c9a500;
+      --bg: #0d0d0d;
+      --bg2: #141414;
+      --bg3: #1e1e1e;
+      --text: #f0f0f0;
+      --muted: #888;
+      --card-radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(245,197,24,0.15);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+    .logo span { color: var(--text); }
+    .search-wrap {
+      position: relative;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    #search {
+      background: var(--bg3);
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.9rem;
+      padding: 8px 14px 8px 38px;
+      width: 260px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    #search:focus { border-color: var(--gold); }
+    #search::placeholder { color: var(--muted); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 90px 2rem 70px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,197,24,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1;
+      letter-spacing: 4px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero p {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 540px;
+      margin-inline: auto;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--gold); }
+    .stat span { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ─── FILTERS ─── */
+    .filters {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0 2rem 2.5rem;
+    }
+    .filter-btn {
+      background: var(--bg3);
+      border: 1px solid #333;
+      color: var(--muted);
+      border-radius: 30px;
+      padding: 7px 20px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      letter-spacing: .5px;
+    }
+    .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #000;
+    }
+
+    /* ─── GRID ─── */
+    .grid-section { padding: 0 2rem 4rem; max-width: 1300px; margin-inline: auto; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: #222; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--bg2);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      border: 1px solid #222;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 24px 60px rgba(0,0,0,.7), 0 0 0 1px rgba(245,197,24,.35);
+      border-color: rgba(245,197,24,.3);
+    }
+    .card.hidden { display: none; }
+
+    .poster {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+    }
+    .poster-gradient {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+    }
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20,20,20,1) 0%, rgba(20,20,20,0.1) 55%, transparent 100%);
+    }
+    .poster-top {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .badge {
+      background: var(--gold);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: .5px;
+    }
+    .rating-badge {
+      background: rgba(0,0,0,0.75);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(6px);
+    }
+    .card-body { padding: 14px 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      gap: .5rem;
+    }
+    .card-meta span::after { content: '·'; margin-left: .5rem; }
+    .card-meta span:last-child::after { content: ''; }
+    .card-desc {
+      font-size: 0.8rem;
+      color: #aaa;
+      line-height: 1.5;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+    .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
+    .tag {
+      background: #252525;
+      border: 1px solid #333;
+      color: #aaa;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: .3px;
+    }
+
+    /* ─── NO RESULTS / AI SEARCH ─── */
+    #no-results {
+      text-align: center;
+      padding: 4rem;
+      color: var(--muted);
+      display: none;
+      grid-column: 1/-1;
+    }
+    #no-results svg { opacity: .3; margin-bottom: 1rem; }
+    #no-results p { font-size: 1.1rem; }
+
+    /* Loading skeleton card */
+    .card-skeleton {
+      background: var(--bg2);
+      border-radius: var(--card-radius);
+      border: 1px solid rgba(245,197,24,.25);
+      overflow: hidden;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .45; }
+    }
+    .skeleton-poster {
+      height: 290px;
+      background: linear-gradient(135deg, #1a1a1a, #2a2200);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .skeleton-spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #333;
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .skeleton-label { color: var(--gold); font-size: .8rem; font-weight: 700; letter-spacing: 1px; }
+    .skeleton-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .skeleton-line { height: 12px; border-radius: 6px; background: #2a2a2a; }
+
+    /* AI badge */
+    .badge-ai {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* Card fade-in */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-new { animation: fadeInUp .4s ease forwards; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid #1c1c1c;
+      text-align: center;
+      padding: 2.5rem;
+      color: #555;
+      font-size: 0.8rem;
+    }
+    footer strong { color: var(--gold); }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Black<span>Cinema</span></div>
+  <div class="search-wrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="search" placeholder="Buscar película..." autocomplete="off" />
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Black <em>Cinema</em></h1>
+  <p>Las mejores películas protagonizadas por artistas negros. Historia, cultura e impacto en la gran pantalla.</p>
+  <div class="hero-stats">
+    <div class="stat"><strong id="total-count">24</strong><span>Películas</span></div>
+    <div class="stat"><strong>7</strong><span>Géneros</span></div>
+    <div class="stat"><strong>40+</strong><span>Años de historia</span></div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">Todas</button>
+  <button class="filter-btn" data-filter="drama">Drama</button>
+  <button class="filter-btn" data-filter="accion">Acción</button>
+  <button class="filter-btn" data-filter="comedia">Comedia</button>
+  <button class="filter-btn" data-filter="thriller">Thriller</button>
+  <button class="filter-btn" data-filter="horror">Horror</button>
+  <button class="filter-btn" data-filter="historica">Histórica</button>
+  <button class="filter-btn" data-filter="musical">Musical</button>
+</div>
+
+<!-- GRID -->
+<section class="grid-section">
+  <div class="section-label">Colección completa</div>
+  <div class="grid" id="grid">
+    <!-- Cards injected by JS -->
+    <div id="no-results">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9.172 16.172a4 4 0 0 1 5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+      <p>No se encontraron películas</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Hecho con amor · <strong>BlackCinema</strong> · Celebrando el talento negro en el cine mundial
+</footer>
+
+<script>
+  const MOVIES = [
+    {
+      title: "Black Panther",
+      year: 2018,
+      rating: 7.3,
+      genre: ["accion"],
+      tags: ["Marvel", "Acción", "Sci-Fi"],
+      desc: "T'Challa regresa a Wakanda para reclamar su trono, pero se enfrenta a un rival que quiere destruirlo todo.",
+      color: ["#1a0533", "#5b1dc2"],
+      emoji: "🐾",
+    },
+    {
+      title: "Moonlight",
+      year: 2016,
+      rating: 7.4,
+      genre: ["drama"],
+      tags: ["Drama", "LGBTQ+", "Indie"],
+      desc: "La historia de un joven negro en Miami que lucha por encontrar su identidad en un mundo hostil.",
+      color: ["#001a2e", "#0055a4"],
+      emoji: "🌙",
+    },
+    {
+      title: "Get Out",
+      year: 2017,
+      rating: 7.7,
+      genre: ["horror", "thriller"],
+      tags: ["Horror", "Thriller", "Social"],
+      desc: "Un joven negro visita a la familia de su novia blanca y descubre que algo muy oscuro se esconde tras su perfecta fachada.",
+      color: ["#1a0a00", "#7a3500"],
+      emoji: "👁️",
+    },
+    {
+      title: "12 Years a Slave",
+      year: 2013,
+      rating: 8.1,
+      genre: ["drama", "historica"],
+      tags: ["Drama", "Histórica", "Oscars"],
+      desc: "Basada en hechos reales. Solomon Northup, hombre libre, es secuestrado y vendido como esclavo.",
+      color: ["#1a0800", "#6b2800"],
+      emoji: "⛓️",
+    },
+    {
+      title: "Selma",
+      year: 2014,
+      rating: 7.5,
+      genre: ["historica", "drama"],
+      tags: ["Histórica", "Biopic", "MLK"],
+      desc: "La campaña de Martin Luther King Jr. para asegurar el derecho al voto en Alabama en 1965.",
+      color: ["#0a0505", "#3d0000"],
+      emoji: "✊",
+    },
+    {
+      title: "Coming to America",
+      year: 1988,
+      rating: 7.0,
+      genre: ["comedia"],
+      tags: ["Comedia", "Romance", "Eddie Murphy"],
+      desc: "Un príncipe africano viaja a Queens, Nueva York, para encontrar una esposa que lo ame por quien es.",
+      color: ["#1a1200", "#7a5500"],
+      emoji: "👑",
+    },
+    {
+      title: "Do the Right Thing",
+      year: 1989,
+      rating: 8.0,
+      genre: ["drama"],
+      tags: ["Drama", "Spike Lee", "Clásico"],
+      desc: "El día más caluroso del verano en Brooklyn explota en tensión racial con consecuencias devastadoras.",
+      color: ["#1a0000", "#990000"],
+      emoji: "🔥",
+    },
+    {
+      title: "Malcolm X",
+      year: 1992,
+      rating: 7.7,
+      genre: ["historica", "drama"],
+      tags: ["Biopic", "Histórica", "Spike Lee"],
+      desc: "La vida y transformación del activista Malcolm X, de criminal a líder de los derechos civiles.",
+      color: ["#0a0a0a", "#1a1a1a"],
+      emoji: "📿",
+    },
+    {
+      title: "Boyz n the Hood",
+      year: 1991,
+      rating: 7.8,
+      genre: ["drama"],
+      tags: ["Drama", "Urban", "Clásico"],
+      desc: "Tres amigos crecen en South Central Los Angeles rodeados de violencia, drogas y sueños rotos.",
+      color: ["#001a00", "#003300"],
+      emoji: "🏙️",
+    },
+    {
+      title: "Hidden Figures",
+      year: 2016,
+      rating: 7.8,
+      genre: ["historica", "drama"],
+      tags: ["Histórica", "Inspiradora", "NASA"],
+      desc: "Tres brillantes matemáticas negras en la NASA fueron piezas clave en los primeros vuelos espaciales de EE.UU.",
+      color: ["#00001a", "#000066"],
+      emoji: "🚀",
+    },
+    {
+      title: "Creed",
+      year: 2015,
+      rating: 7.6,
+      genre: ["drama", "accion"],
+      tags: ["Deportes", "Drama", "Rocky"],
+      desc: "El hijo de Apollo Creed entrena con Rocky Balboa para forjarse su propio nombre en el boxeo.",
+      color: ["#1a0000", "#660000"],
+      emoji: "🥊",
+    },
+    {
+      title: "BlacKkKlansman",
+      year: 2018,
+      rating: 7.5,
+      genre: ["thriller", "historica"],
+      tags: ["Thriller", "Histórica", "Spike Lee"],
+      desc: "Un detective negro se infiltra en el Ku Klux Klan mediante correspondencia, con un compañero blanco como cara visible.",
+      color: ["#0a0000", "#2a0000"],
+      emoji: "🕵️",
+    },
+    {
+      title: "Soul",
+      year: 2020,
+      rating: 8.0,
+      genre: ["drama", "musical"],
+      tags: ["Animación", "Jazz", "Pixar"],
+      desc: "Un músico de jazz tiene un accidente y su alma viaja al más allá antes de su gran oportunidad.",
+      color: ["#000a1a", "#003355"],
+      emoji: "🎷",
+    },
+    {
+      title: "The Color Purple",
+      year: 1985,
+      rating: 7.8,
+      genre: ["drama"],
+      tags: ["Drama", "Spielberg", "Clásico"],
+      desc: "La vida de Celie, una mujer negra del sur de EE.UU., a través de décadas de abuso, amor y resistencia.",
+      color: ["#1a001a", "#5c0059"],
+      emoji: "💜",
+    },
+    {
+      title: "Friday",
+      year: 1995,
+      rating: 7.8,
+      genre: ["comedia"],
+      tags: ["Comedia", "Ice Cube", "Clásico"],
+      desc: "Craig y Smokey pasan un viernes sin trabajo en su barrio de South Central L.A. intentando conseguir dinero.",
+      color: ["#0a1200", "#2a3800"],
+      emoji: "😂",
+    },
+    {
+      title: "Ali",
+      year: 2001,
+      rating: 6.8,
+      genre: ["historica", "drama"],
+      tags: ["Biopic", "Boxeo", "Will Smith"],
+      desc: "La vida del legendario Muhammad Ali, desde su título mundial hasta su regreso tras el exilio.",
+      color: ["#1a0e00", "#5c3000"],
+      emoji: "🏆",
+    },
+    {
+      title: "Training Day",
+      year: 2001,
+      rating: 7.7,
+      genre: ["thriller"],
+      tags: ["Thriller", "Denzel", "Oscar"],
+      desc: "Un joven policía pasa su primer día junto a un veterano corrupto que lo arrastra a un mundo sin retorno.",
+      color: ["#050505", "#151515"],
+      emoji: "🚨",
+    },
+    {
+      title: "Set It Off",
+      year: 1996,
+      rating: 7.0,
+      genre: ["accion", "thriller"],
+      tags: ["Acción", "Crimen", "Girl Gang"],
+      desc: "Cuatro amigas hartas de la pobreza y la injusticia deciden atracar bancos para cambiar sus vidas.",
+      color: ["#00101a", "#003050"],
+      emoji: "💰",
+    },
+    {
+      title: "Love & Basketball",
+      year: 2000,
+      rating: 7.2,
+      genre: ["drama"],
+      tags: ["Romance", "Deportes", "Drama"],
+      desc: "Dos jóvenes vecinos comparten pasión por el baloncesto y un amor que crece durante toda su vida.",
+      color: ["#1a0012", "#5c003f"],
+      emoji: "🏀",
+    },
+    {
+      title: "Straight Outta Compton",
+      year: 2015,
+      rating: 7.8,
+      genre: ["historica", "musical"],
+      tags: ["Música", "Biopic", "Hip-Hop"],
+      desc: "El ascenso del grupo de rap N.W.A. y cómo cambiaron la música y la cultura americana para siempre.",
+      color: ["#0a0a0a", "#2a2a2a"],
+      emoji: "🎤",
+    },
+    {
+      title: "Us",
+      year: 2019,
+      rating: 6.8,
+      genre: ["horror", "thriller"],
+      tags: ["Horror", "Jordan Peele", "Psicológico"],
+      desc: "Una familia de vacaciones es aterrorizada por dobles malévolas de sí mismos que salen de la oscuridad.",
+      color: ["#0a0505", "#3d0010"],
+      emoji: "✂️",
+    },
+    {
+      title: "Judas and the Black Messiah",
+      year: 2021,
+      rating: 7.5,
+      genre: ["historica", "thriller"],
+      tags: ["Histórica", "FBI", "Pantera Negra"],
+      desc: "La traición al líder de los Panteras Negras Fred Hampton, infiltrado por el FBI en los años 60.",
+      color: ["#00050a", "#001a30"],
+      emoji: "✊",
+    },
+    {
+      title: "The Harder They Fall",
+      year: 2021,
+      rating: 6.6,
+      genre: ["accion"],
+      tags: ["Western", "Acción", "Netflix"],
+      desc: "Un forajido reúne a su banda para ajustar cuentas con el hombre que mató a sus padres en el Viejo Oeste.",
+      color: ["#1a0e00", "#3d2000"],
+      emoji: "🤠",
+    },
+    {
+      title: "King Richard",
+      year: 2021,
+      rating: 7.5,
+      genre: ["historica", "drama"],
+      tags: ["Biopic", "Tenis", "Will Smith"],
+      desc: "La historia del padre de Venus y Serena Williams, quien entrenó a sus hijas hasta convertirlas en leyendas.",
+      color: ["#001a0a", "#004d1a"],
+      emoji: "🎾",
+    },
+  ];
+
+  function starRating(r) {
+    const full = Math.round(r / 2);
+    return '★'.repeat(full) + '☆'.repeat(5 - full);
+  }
+
+  function buildCard(m) {
+    const genreStr = m.genre.join(' ');
+    const tagHtml = m.tags.map(t => `<span class="tag">${t}</span>`).join('');
+    return `
+      <div class="card" data-genre="${genreStr}" data-title="${m.title.toLowerCase()}">
+        <div class="poster">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,${m.color[0]} 0%,${m.color[1]} 100%);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:4.5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))">${m.emoji}</span>
+          </div>
+          <div class="poster-overlay"></div>
+          <div class="poster-top">
+            <div class="rating-badge">★ ${m.rating}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${m.title}</div>
+          <div class="card-meta">
+            <span>${m.year}</span>
+            <span>${starRating(m.rating)}</span>
+          </div>
+          <div class="card-desc">${m.desc}</div>
+          <div class="tags">${tagHtml}</div>
+        </div>
+      </div>`;
+  }
+
+  const grid = document.getElementById('grid');
+  const noResults = document.getElementById('no-results');
+  const totalCount = document.getElementById('total-count');
+
+  function renderAll(movies) {
+    const existing = grid.querySelectorAll('.card');
+    existing.forEach(c => c.remove());
+    movies.forEach(m => {
+      grid.insertAdjacentHTML('beforeend', buildCard(m));
+    });
+    totalCount.textContent = movies.length;
+  }
+
+  renderAll(MOVIES);
+
+  let activeFilter = 'all';
+  let searchVal = '';
+  let aiDebounce = null;
+  let aiSearching = false;
+  const AI_SERVER = 'http://localhost:5050';
+
+  function applyFilters() {
+    const cards = grid.querySelectorAll('.card');
+    let visible = 0;
+    cards.forEach(card => {
+      const genre = card.dataset.genre;
+      const title = card.dataset.title;
+      const matchGenre = activeFilter === 'all' || genre.includes(activeFilter);
+      const matchSearch = title.includes(searchVal.toLowerCase());
+      if (matchGenre && matchSearch) {
+        card.classList.remove('hidden');
+        visible++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    const noMatch = visible === 0;
+    noResults.style.display = noMatch && !aiSearching ? 'block' : 'none';
+    totalCount.textContent = visible;
+
+    // Trigger AI search when no results and query >= 3 chars
+    if (noMatch && searchVal.trim().length >= 3 && !aiSearching) {
+      scheduleAISearch(searchVal.trim());
+    }
+  }
+
+  function scheduleAISearch(query) {
+    clearTimeout(aiDebounce);
+    aiDebounce = setTimeout(() => doAISearch(query), 900);
+  }
+
+  function showSkeletonCard() {
+    const sk = document.createElement('div');
+    sk.id = 'ai-skeleton';
+    sk.className = 'card-skeleton';
+    sk.innerHTML = `
+      <div class="skeleton-poster">
+        <div class="skeleton-spinner"></div>
+        <span class="skeleton-label">IA buscando…</span>
+      </div>
+      <div class="skeleton-body">
+        <div class="skeleton-line" style="width:70%"></div>
+        <div class="skeleton-line" style="width:45%"></div>
+        <div class="skeleton-line" style="width:90%"></div>
+        <div class="skeleton-line" style="width:60%"></div>
+      </div>`;
+    noResults.style.display = 'none';
+    grid.insertBefore(sk, grid.firstChild);
+  }
+
+  function removeSkeletonCard() {
+    const sk = document.getElementById('ai-skeleton');
+    if (sk) sk.remove();
+  }
+
+  async function doAISearch(query) {
+    // Avoid duplicate searches for the same query
+    if (aiSearching) return;
+
+    // Check again that still no local match
+    const cards = grid.querySelectorAll('.card:not(.hidden)');
+    if (cards.length > 0) return;
+
+    aiSearching = true;
+    showSkeletonCard();
+
+    try {
+      const res = await fetch(`${AI_SERVER}/api/search?q=${encodeURIComponent(query)}`);
+      if (!res.ok) throw new Error('Server error');
+      const movie = await res.json();
+
+      removeSkeletonCard();
+
+      if (!movie.found || movie.error) {
+        noResults.style.display = 'block';
+        noResults.querySelector('p').textContent = '🎬 No encontré esa película en Black Cinema';
+        aiSearching = false;
+        return;
+      }
+
+      // Add to in-memory list and render
+      MOVIES.push(movie);
+      const cardHtml = buildCard(movie);
+      grid.insertAdjacentHTML('afterbegin', cardHtml);
+      const newCard = grid.querySelector('.card');
+      newCard.classList.add('card-new');
+
+      // Inject AI badge
+      const topBadges = newCard.querySelector('.poster-top');
+      const aiBadge = document.createElement('div');
+      aiBadge.className = 'badge-ai';
+      aiBadge.textContent = '✦ IA';
+      topBadges.prepend(aiBadge);
+
+      totalCount.textContent = parseInt(totalCount.textContent) + 1;
+
+    } catch (err) {
+      removeSkeletonCard();
+      noResults.style.display = 'block';
+      noResults.querySelector('p').textContent = '⚠️ Servidor no disponible. ¿Arrancaste server.py?';
+    } finally {
+      aiSearching = false;
+    }
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  document.getElementById('search').addEventListener('input', e => {
+    clearTimeout(aiDebounce);
+    searchVal = e.target.value;
+    applyFilters();
+  });
+</script>
+</body>
+</html>

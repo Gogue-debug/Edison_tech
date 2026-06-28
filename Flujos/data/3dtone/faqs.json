@@ -1,0 +1,104 @@
+[
+  {
+    "pregunta": "¿Cómo funciona el atril magnético?",
+    "respuesta": "Nuestros atriles funcionan con un sistema magnético muy sencillo: el atril lleva un imán de neodimio de alta potencia, y en la funda de tu móvil se adhiere una pequeña lámina metálica. El imán se engancha a esa lámina y sujeta el móvil al instrumento de forma segura. La instalación tarda menos de 10 segundos. El imán es completamente seguro para el teléfono (no afecta a la pantalla, batería ni componentes internos).",
+    "categoria": "producto",
+    "palabras_clave": ["funciona", "cómo", "magnético", "imán", "sistema", "lámina", "cómo se instala", "peligroso"]
+  },
+  {
+    "pregunta": "¿Es compatible con mi móvil?",
+    "respuesta": "Sí, nuestros atriles son compatibles con prácticamente todos los smartphones: iOS (iPhone) y Android. El móvil debe medir entre 4 y 7 pulgadas. Funciona con fundas de hasta 3mm de grosor. Hemos probado el sistema con más de 50 modelos de dispositivos. Si usas una funda muy gruesa o de materiales específicos, te recomendamos añadir la Lámina Metálica Grande para mejorar el agarre.",
+    "categoria": "compatibilidad",
+    "palabras_clave": ["compatible", "móvil", "iPhone", "Android", "funda", "pulgadas", "tamaño", "Samsung", "Xiaomi", "Huawei"]
+  },
+  {
+    "pregunta": "¿El imán daña el móvil o la tarjeta de crédito?",
+    "respuesta": "No, el imán es completamente seguro para el teléfono. No afecta a la pantalla, la batería, el chip NFC ni los componentes internos del dispositivo. En cuanto a las tarjetas de crédito, te recomendamos no apoyarlas directamente sobre el imán durante periodos largos, aunque en uso normal no hay problema.",
+    "categoria": "seguridad",
+    "palabras_clave": ["daño", "dañar", "seguro", "imán", "tarjeta", "crédito", "pantalla", "batería", "NFC", "peligroso"]
+  },
+  {
+    "pregunta": "¿Qué cuesta el envío?",
+    "respuesta": "El envío a España tiene un coste de 4 €. Los pedidos superiores a 80 € tienen envío GRATIS. Los plazos habituales son de 2 a 7 días laborables para España peninsular, y de 24 a 48 horas para la Comunidad Valenciana.",
+    "categoria": "envios",
+    "palabras_clave": ["envío", "coste", "precio", "gastos", "tarifa", "gratis", "gratuito", "transporte", "shipping"]
+  },
+  {
+    "pregunta": "¿Cuánto tarda en llegar el pedido?",
+    "respuesta": "El plazo de entrega habitual es de 2 a 7 días laborables para España. Si estás en la Comunidad Valenciana, puedes recibir tu pedido en 24-48 horas. Todos los envíos incluyen seguimiento para que puedas saber dónde está tu pedido en todo momento.",
+    "categoria": "envios",
+    "palabras_clave": ["tarda", "plazo", "días", "entrega", "llegar", "cuándo", "tiempo", "seguimiento", "tracking"]
+  },
+  {
+    "pregunta": "¿Enviáis fuera de España?",
+    "respuesta": "Por el momento nuestros envíos están centrados en España. Si tienes interés en recibir un pedido fuera del territorio español, contáctanos directamente por email (3dTone.contacto@gmail.com) o WhatsApp (+34 722 718 327) y valoramos la opción para ti.",
+    "categoria": "envios",
+    "palabras_clave": ["internacional", "fuera", "Europa", "extranjero", "envío", "país", "Portugal", "Francia"]
+  },
+  {
+    "pregunta": "¿Puedo personalizar el atril con el logo de mi agrupación?",
+    "respuesta": "¡Sí! Ofrecemos personalización mediante grabado láser o impresión UV con el logo o diseño de tu agrupación musical. El mínimo de personalización es de 5 unidades, con descuentos de hasta el 25% en función de la cantidad. El proceso es: tú nos envías el diseño → nosotros lo validamos → te mandamos una maqueta digital gratuita → apruebas y fabricamos. El plazo de personalización es de 7-10 días laborables desde la aprobación.",
+    "categoria": "personalizacion",
+    "palabras_clave": ["personalizar", "personalización", "logo", "grabado", "láser", "agrupación", "banda", "charanga", "grupo", "nombre", "diseño"]
+  },
+  {
+    "pregunta": "¿Cuántas unidades mínimo para la personalización?",
+    "respuesta": "El mínimo para pedidos personalizados es de 5 unidades. A partir de ahí, cuantas más unidades pidas, mayor es el descuento (hasta un 25%). Contáctanos para recibir un presupuesto personalizado sin compromiso.",
+    "categoria": "personalizacion",
+    "palabras_clave": ["mínimo", "unidades", "personalización", "cuántas", "cantidad", "presupuesto", "descuento"]
+  },
+  {
+    "pregunta": "¿Para qué instrumento tenéis atril?",
+    "respuesta": "Tenemos atriles magnéticos para: Trompeta (40€), Corneta (40€), Trombón (42€), Fliscorno (42€), Saxofón alto (44€), Saxofón tenor (44€), Bombardino (44€), Trombón de campana (44€), Caja (44€), Clarinete (44€), Flauta (46€) y Tuba (46€). Si tu instrumento no está en la lista, escríbenos — estamos en constante desarrollo de nuevos modelos.",
+    "categoria": "productos",
+    "palabras_clave": ["instrumento", "qué", "disponible", "lista", "catálogo", "trompeta", "trombón", "saxofón", "flauta", "clarinete", "tuba", "bombardino"]
+  },
+  {
+    "pregunta": "¿Tenéis garantía?",
+    "respuesta": "Sí, todos nuestros atriles incluyen garantía de 2 años contra defectos de fabricación. Si tienes cualquier problema con tu producto, contáctanos directamente y lo solucionamos.",
+    "categoria": "garantia",
+    "palabras_clave": ["garantía", "warranty", "defecto", "roto", "fallo", "problema", "años", "calidad"]
+  },
+  {
+    "pregunta": "¿Puedo devolver el producto?",
+    "respuesta": "Sí, dispones de 14 días desde la recepción del pedido para devolverlo si no estás satisfecho, siempre que el producto esté en perfectas condiciones y con su embalaje original. Para iniciar una devolución, contáctanos por email o WhatsApp con tu número de pedido.",
+    "categoria": "devoluciones",
+    "palabras_clave": ["devolver", "devolución", "cambio", "reembolso", "satisfecho", "14 días", "return", "no me gusta"]
+  },
+  {
+    "pregunta": "¿Cómo puedo contactar con vosotros?",
+    "respuesta": "Puedes contactarnos de varias formas:\n📧 Email: 3dTone.contacto@gmail.com\n📱 Teléfono/WhatsApp: +34 722 718 327\n📸 Instagram, Facebook, TikTok y YouTube: @3dtone\nEl soporte técnico directo lo llevan Joan y Damián, los fundadores de 3dtone.",
+    "categoria": "contacto",
+    "palabras_clave": ["contacto", "contactar", "email", "teléfono", "WhatsApp", "Instagram", "redes", "soporte", "ayuda", "duda"]
+  },
+  {
+    "pregunta": "¿Quiénes sois? ¿Qué es 3dtone?",
+    "respuesta": "3dtone somos Joan y Damián, dos músicos de banda de Valencia con más de 15 años de experiencia tocando trompeta y trombón. Creamos 3dtone porque echábamos en falta accesorios prácticos y bien diseñados para músicos de calle. Joan tiene formación en Ingeniería Mecánica y Damián en Administración de Empresas. Hemos desarrollado todos nuestros productos desde cero, pensando en las necesidades reales de músicos de charanga y banda. Ya somos más de 2.400 clientes satisfechos en España. 🎺",
+    "categoria": "empresa",
+    "palabras_clave": ["quiénes", "empresa", "3dtone", "fundadores", "historia", "origen", "Joan", "Damián", "Valencia", "música"]
+  },
+  {
+    "pregunta": "¿Para qué sirve la Sordina de Estudio?",
+    "respuesta": "Las sordinas de estudio de 3dtone sirven para practicar tu instrumento en casa sin molestar a los vecinos o a tu familia. Reducen significativamente el volumen del instrumento. Las tenemos disponibles para Trompeta (60€) y Trombón (70€). Cada sordina incluye su caja de almacenaje. Son fabricadas con impresión 3D de alta calidad.",
+    "categoria": "productos",
+    "palabras_clave": ["sordina", "silenciosa", "practicar", "casa", "vecinos", "volumen", "reducir", "estudio", "silencio"]
+  },
+  {
+    "pregunta": "¿Para qué sirve el Anticaídas para Móvil?",
+    "respuesta": "El Anticaídas para Móvil (4€) es un sistema de seguridad adicional que evita que el teléfono caiga accidentalmente durante la actuación. Es especialmente útil en situaciones de movimiento intenso como desfiles, charangas o actuaciones dinámicas. Se combina perfectamente con cualquiera de nuestros atriles.",
+    "categoria": "productos",
+    "palabras_clave": ["anticaídas", "seguridad", "caída", "accidente", "protección", "desfile", "charanga", "movimiento"]
+  },
+  {
+    "pregunta": "¿Para qué sirve la Lámina Metálica Grande?",
+    "respuesta": "La Lámina Metálica Grande (2€) es una lámina adhesiva adicional para pegar en la funda de tu móvil. Es útil si tienes una funda muy gruesa, si quieres preparar un segundo dispositivo, o si la lámina original se ha desgastado. Sin la lámina en la funda, el imán del atril no puede sujetar el móvil.",
+    "categoria": "productos",
+    "palabras_clave": ["lámina", "metálica", "adhesiva", "repuesto", "funda", "gruesa", "segunda", "desgaste", "recambio"]
+  },
+  {
+    "pregunta": "¿Qué métodos de pago aceptáis?",
+    "respuesta": "Aceptamos los métodos de pago habituales de tiendas online: tarjeta de crédito/débito y PayPal. El pago es 100% seguro. Si tienes alguna duda sobre el proceso de compra, escríbenos.",
+    "categoria": "pagos",
+    "palabras_clave": ["pago", "tarjeta", "PayPal", "forma de pago", "método", "comprar", "seguro"]
+  }
+]

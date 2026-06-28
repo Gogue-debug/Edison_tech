@@ -1,0 +1,185 @@
+[
+  {
+    "nombre": "Recogida de residuos domiciliarios",
+    "palabras_clave": ["basura", "recogida basura", "residuos", "contenedor", "cubo basura", "bolsas", "recoger basura", "orgánica", "envases"],
+    "descripcion": "Servicio de recogida de residuos sólidos urbanos en L'Eliana.",
+    "tipos_contenedor": {
+      "marron": "Materia orgánica (restos de comida)",
+      "amarillo": "Envases (plástico, latas, tetrabriks)",
+      "azul": "Papel y cartón",
+      "verde_campana": "Vidrio",
+      "gris_negro": "Fracción resto (basura general)"
+    },
+    "como_notificar_incidencia": [
+      "Línea Verde: https://www.liniaverdaleliana.com",
+      "Teléfono: 96 275 80 30"
+    ],
+    "observaciones": "Para residuos especiales (aceites, medicamentos, pilas, electrónica) usar el Punto Limpio de C/ General Pastor, 17 o el Ecoparque 24h de Av. Cortes Valencianes."
+  },
+  {
+    "nombre": "Recogida de muebles y enseres voluminosos",
+    "palabras_clave": ["muebles", "enseres", "voluminosos", "sofá", "nevera", "lavadora", "colchón", "recoger muebles", "recogida muebles"],
+    "descripcion": "Servicio gratuito de recogida a domicilio de muebles, electrodomésticos y objetos voluminosos en L'Eliana.",
+    "como_solicitar": [
+      "Llamar al 900 100 310 (gratuito) antes de las 13:00 h del día anterior a la recogida deseada",
+      "También llamar al 96 275 80 30 ext. 331–333"
+    ],
+    "dias_recogida": "Martes, jueves y sábados (excepto festivos)",
+    "coste": "Gratuito para vecinos de L'Eliana",
+    "observaciones": "Solicitar cita con al menos 24 horas de antelación. No dejar los objetos en la calle sin haber solicitado la recogida."
+  },
+  {
+    "nombre": "Punto Limpio fijo",
+    "palabras_clave": ["punto limpio", "ecoparque", "residuos especiales", "aceite", "pinturas", "pilas", "móvil viejo", "ropa usada"],
+    "descripcion": "Instalación fija para el depósito de residuos especiales que no van al contenedor ordinario.",
+    "ubicacion": "C/ General Pastor, 17 bajo — L'Eliana",
+    "horario": {
+      "lunes_viernes": "09:00 a 14:30 h",
+      "martes_jueves_tarde": "16:00 a 18:30 h"
+    },
+    "residuos_admitidos": [
+      "Electrodomésticos y electrónica (RAEE)",
+      "Muebles y enseres domésticos",
+      "Residuos domésticos de construcción (escombros pequeñas obras)",
+      "Pinturas y barnices",
+      "Aceites vegetales y minerales usados",
+      "Pilas y baterías",
+      "Teléfonos móviles",
+      "Ropa y calzado"
+    ],
+    "coste": "Gratuito para vecinos empadronados",
+    "observaciones": "Existe también un Ecoparque de proximidad 24h (con tarjeta 'Mi Cuenta Ambiental') en el Aparcamiento de Av. Cortes Valencianes, para pequeños residuos."
+  },
+  {
+    "nombre": "Ecoparque de proximidad 24 horas",
+    "palabras_clave": ["ecoparque", "ecoparque 24h", "mi cuenta ambiental", "reciclar 24 horas", "depositar residuos"],
+    "descripcion": "Punto de reciclaje automatizado disponible 24 horas al día, 365 días al año. Acceso con tarjeta 'Mi Cuenta Ambiental'.",
+    "ubicacion": "Aparcamiento de Av. Cortes Valencianes — L'Eliana",
+    "horario": "24 horas, 365 días al año",
+    "como_obtener_tarjeta": "Solicitar la tarjeta 'Mi Cuenta Ambiental' en la Oficina de Residuos (C/ General Pastor, 17 bajo)",
+    "residuos_admitidos": [
+      "Pequeños electrodomésticos",
+      "Ropa y calzado",
+      "Pilas y baterías",
+      "Aceite comestible usado",
+      "Aerosoles",
+      "Bombillas y tubos fluorescentes"
+    ],
+    "coste": "Gratuito para vecinos empadronados con tarjeta"
+  },
+  {
+    "nombre": "Línea Verde — Incidencias en la vía pública",
+    "palabras_clave": ["línea verde", "linea verde", "incidencia", "farola rota", "bache", "árbol caído", "papelera rota", "socavón", "grafiti", "alumbrado"],
+    "descripcion": "Plataforma online para que los ciudadanos notifiquen incidencias en la vía pública de L'Eliana: farolas apagadas, baches, mobiliario urbano dañado, suciedad, etc.",
+    "url": "https://www.liniaverdaleliana.com",
+    "como_usar": [
+      "Acceder a https://www.liniaverdaleliana.com",
+      "Seleccionar el tipo de incidencia",
+      "Indicar la ubicación exacta en el mapa",
+      "Añadir descripción y foto si es posible",
+      "Enviar — recibirá número de seguimiento"
+    ],
+    "tipos_incidencias": [
+      "Alumbrado público (farolas fundidas o apagadas)",
+      "Vía pública (baches, socavones, señales dañadas)",
+      "Mobiliario urbano (bancos, papeleras, juegos infantiles)",
+      "Zonas verdes (árboles, plantas, fuentes)",
+      "Limpieza viaria",
+      "Grafitis"
+    ],
+    "horario": "Disponible 24h para notificar. Las incidencias se atienden en horario laboral.",
+    "contacto_alternativo": "96 275 80 30 (en horario de oficina)"
+  },
+  {
+    "nombre": "Transporte público — Metro Metrovalencia",
+    "palabras_clave": ["metro", "metrovalencia", "tren", "transporte público", "línea 2", "estación eliana"],
+    "descripcion": "L'Eliana está conectada con Valencia por la Línea 2 de Metrovalencia.",
+    "linea": "Línea 2 de Metrovalencia",
+    "estacion": "L'Eliana (término de línea)",
+    "primer_servicio": "Aproximadamente 05:46 h",
+    "ultimo_servicio": "Aproximadamente 23:32 h",
+    "telefono_metro": "96 385 11 11",
+    "web_metro": "https://www.metrovalencia.es",
+    "observaciones": "Consultar horarios actualizados en www.metrovalencia.es o en la app Metrovalencia."
+  },
+  {
+    "nombre": "Transporte público — Autobuses",
+    "palabras_clave": ["autobús", "autobus", "bus", "transporte", "línea bus", "parada bus", "horario bus"],
+    "descripcion": "Líneas de autobús que conectan L'Eliana con Valencia y municipios del entorno.",
+    "lineas": [
+      "Línea 136: L'Eliana — Valencia (servicio habitual)",
+      "Línea 146: L'Eliana — Valencia",
+      "Línea 136A y 136B: conexión con universidades",
+      "Línea 133B: Hospital de Llíria y Bétera",
+      "Líneas nocturnas: 134N y 145N (fines de semana)"
+    ],
+    "donde_consultar": "Horarios en www.metrobus.es o en las paradas",
+    "observaciones": "Para más información sobre rutas y horarios consultar www.metrobus.es o llamar al 900 46 10 46."
+  },
+  {
+    "nombre": "Taxis locales",
+    "palabras_clave": ["taxi", "taxis", "taxista", "pedir taxi"],
+    "descripcion": "Servicios de taxi disponibles en L'Eliana.",
+    "telefonos": [
+      "607 226 228",
+      "670 364 849",
+      "608 868 654"
+    ]
+  },
+  {
+    "nombre": "Centro de Salud de L'Eliana",
+    "palabras_clave": ["médico", "médico de cabecera", "centro de salud", "salud", "doctor", "sanitario", "cita médico"],
+    "descripcion": "Centro de Salud de L'Eliana (servicio de la Conselleria de Sanitat, no del Ayuntamiento).",
+    "direccion": "C/ Rosales, 23 — L'Eliana",
+    "telefono": "96 271 84 40",
+    "observaciones": "El Centro de Salud depende de la Conselleria de Sanitat de la Generalitat Valenciana, no del Ayuntamiento. Para citas médicas llamar directamente al centro o usar la app GVA+Salut."
+  },
+  {
+    "nombre": "Biblioteca Pública Municipal",
+    "palabras_clave": ["biblioteca", "libros", "préstamo", "sala estudio", "ebook", "biblioteca eliana"],
+    "descripcion": "Biblioteca Pública Municipal de L'Eliana, en la Casa de la Cultura.",
+    "direccion": "C/ General Pastor, 34 — L'Eliana",
+    "telefono": "96 274 23 71",
+    "email": "prestecsbiblioteca@leliana.es",
+    "horario": {
+      "lunes_viernes": "09:00 a 14:00 h y 16:00 a 20:00 h"
+    },
+    "servicios": [
+      "Préstamo de libros, revistas y material audiovisual",
+      "Acceso a internet gratuito",
+      "Ebiblio (libros electrónicos gratuitos)",
+      "Efilm (películas y series en streaming gratuito)",
+      "Sala de estudio"
+    ],
+    "carnet": "Gratuito para vecinos empadronados en L'Eliana"
+  },
+  {
+    "nombre": "Polideportivo Municipal",
+    "palabras_clave": ["polideportivo", "deporte", "deportes", "pabellón", "tenis", "fútbol", "atletismo", "gimnasio", "frontón"],
+    "descripcion": "Instalaciones deportivas municipales de L'Eliana.",
+    "telefono": "96 274 00 55",
+    "ubicacion": "Av. Polideportiu, s/n — L'Eliana",
+    "instalaciones": [
+      "Pabellón central y auxiliar",
+      "Pista de atletismo",
+      "Pistas de tenis",
+      "Campos de fútbol 8 y 11",
+      "Voley playa",
+      "Frontón, trinquet y galotxa",
+      "Gimnasio de musculación",
+      "Sala de judo",
+      "Salas de baile (flamenco, aeróbic)",
+      "Sala de fisioterapia"
+    ],
+    "reservas": "Online en https://leliana.sede.dival.es o por teléfono 96 274 00 55",
+    "observaciones": "Contactar para horarios y tarifas actualizadas de cada actividad o instalación."
+  },
+  {
+    "nombre": "Escuela Taller Municipal",
+    "palabras_clave": ["escuela taller", "formación empleo", "jóvenes", "aprendizaje"],
+    "descripcion": "Programa de formación y empleo para jóvenes en L'Eliana.",
+    "telefono": "96 165 55 14",
+    "email": "etaller@leliana.es",
+    "observaciones": "Convocatorias periódicas. Consultar plazas disponibles en www.leliana.es."
+  }
+]

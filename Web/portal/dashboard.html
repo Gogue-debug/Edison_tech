@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mis Proyectos — Edison Tech Portal</title>
+  <link rel="icon" href="../Logo completo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+</head>
+
+<body class="portal-body">
+
+  <!-- ══════════════════════ TOPBAR ════════════════════════════ -->
+  <header class="portal-topbar">
+    <div class="topbar-inner">
+
+      <!-- Logo + label -->
+      <a href="../index.html" class="topbar-logo" title="Volver al sitio web">
+        <img src="../Logo completo.png" alt="Edison Tech" />
+        <span>Portal de Clientes</span>
+      </a>
+
+      <!-- User info + logout -->
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="topbar-user">
+          <div class="topbar-user-avatar" id="userAvatar" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">?</div>
+          <span id="userName"></span>
+          <!-- Dropdown (visible on click) -->
+          <div class="user-dropdown" id="userDropdown" aria-hidden="true">
+            <div class="user-dropdown-name" id="dropdownName">—</div>
+            <div class="user-dropdown-email" id="dropdownEmail">—</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn-logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          Salir
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════════ MAIN ══════════════════════════════ -->
+  <main class="portal-main">
+    <div class="portal-container">
+
+      <!-- Greeting -->
+      <div class="dashboard-greeting">
+        <span class="greeting-label">Panel de proyectos</span>
+        <h2 id="greetingName">Bienvenido</h2>
+        <p id="greetingSubtitle">Cargando tus proyectos...</p>
+      </div>
+
+      <!-- Stats banner -->
+      <div class="stats-bar" id="statsBar" aria-hidden="true">
+        <div class="stat-box">
+          <span class="stat-number" id="statTotal">—</span>
+          <span class="stat-label">Proyectos totales</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" id="statActive">—</span>
+          <span class="stat-label">En desarrollo</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" id="statDone">—</span>
+          <span class="stat-label">Completados</span>
+        </div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs" id="filterTabs" role="tablist">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+        <button class="filter-tab" data-filter="in_progress" role="tab">En progreso</button>
+        <button class="filter-tab" data-filter="testing" role="tab">Testing</button>
+        <button class="filter-tab" data-filter="active" role="tab">Activo</button>
+        <button class="filter-tab" data-filter="paused" role="tab">Pausado</button>
+        <button class="filter-tab" data-filter="completed" role="tab">Completado</button>
+      </div>
+
+      <!-- Projects grid (populated by JS) -->
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Skeletons iniciales (JS los reemplaza) -->
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-badge"></div>
+          <div class="skeleton skeleton-bar"></div>
+          <div class="skeleton skeleton-phases"></div>
+          <div class="skeleton skeleton-footer"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-badge"></div>
+          <div class="skeleton skeleton-bar"></div>
+          <div class="skeleton skeleton-phases"></div>
+          <div class="skeleton skeleton-footer"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-badge"></div>
+          <div class="skeleton skeleton-bar"></div>
+          <div class="skeleton skeleton-phases"></div>
+          <div class="skeleton skeleton-footer"></div>
+        </div>
+      </div>
+
+      <!-- Empty filter state (hidden by default) -->
+      <div class="filter-empty" id="filterEmpty" style="display:none;">
+        <i class="fa-solid fa-filter-circle-xmark"></i>
+        <p>No hay proyectos con este estado.</p>
+      </div>
+
+      <!-- ══════ AGENTES IA ══════ -->
+      <div class="agents-section" id="agentsSection">
+        <div class="agents-header">
+          <span class="agents-section-label">Tus automatizaciones</span>
+          <h3>Agentes IA activos</h3>
+          <p class="agents-subtitle">Los sistemas inteligentes que trabajan continuamente para tu empresa. Estadísticas en tiempo real próximamente.</p>
+        </div>
+        <div class="agents-grid" id="agentsGrid">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- Footer del portal -->
+      <div class="portal-footer">
+        <p>© 2026 Edison Tech. Portal privado de clientes.</p>
+        <a href="mailto:edisontechcontact@gmail.com">
+          <i class="fa-solid fa-envelope"></i>
+          edisontechcontact@gmail.com
+        </a>
+        <a href="../index.html">
+          <i class="fa-solid fa-arrow-left"></i>
+          Sitio web
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ══════════════════════ MODAL DETALLE ════════════════════════ -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header">
+        <div>
+          <div class="modal-project-title" id="modalProjectTitle"></div>
+          <span class="status-badge" id="modalStatusBadge"></span>
+        </div>
+        <div class="modal-progress-big">
+          <span class="modal-pct" id="modalPct">0%</span>
+          <span class="modal-pct-label">completado</span>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- populated by JS -->
+      </div>
+      <div class="modal-actions">
+        <a href="#" class="btn btn-primary" id="modalContactBtn">
+          <i class="fa-solid fa-envelope"></i> Contactar sobre este proyecto
+        </a>
+        <button class="btn btn-outline modal-close-btn" id="modalCloseBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth0 SPA SDK -->
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <!-- Config -->
+  <script src="../js/portal-config.js"></script>
+  <!-- Auth logic -->
+  <script src="../js/portal-auth.js"></script>
+  <!-- Dashboard logic -->
+  <script src="../js/portal-dashboard.js"></script>
+
+</body>
+</html>

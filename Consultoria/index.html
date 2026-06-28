@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Chatbot</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+
+    <!-- TOPBAR (visible solo en móvil/tablet ≤900px) -->
+    <header class="topbar">
+      <div class="topbar-logo">
+        <span class="logo-icon">🤖</span>
+        <span class="logo-text">Chatbot Dashboard</span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="#stats" class="nav-item active">Resumen</a>
+        <a href="#questions" class="nav-item">Preguntas</a>
+        <a href="#chart" class="nav-item">Actividad</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="status-badge-mobile" class="badge badge--loading">···</span>
+        <button id="toggle-btn-mobile" class="toggle-btn" disabled>On/Off</button>
+      </div>
+    </header>
+
+    <!-- SIDEBAR (visible solo en desktop >900px) -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">🤖</span>
+        <span class="logo-text">Chatbot Dashboard</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#stats" class="nav-item active">Resumen</a>
+        <a href="#questions" class="nav-item">Preguntas</a>
+        <a href="#chart" class="nav-item">Actividad</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="bot-status">
+          <span class="status-label">Chatbot</span>
+          <span id="status-badge" class="badge badge--loading">Cargando...</span>
+        </div>
+        <button id="toggle-btn" class="toggle-btn" disabled>
+          Activar / Desactivar
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- HEADER -->
+      <header class="header">
+        <div>
+          <h1 id="client-name" class="header-title">Dashboard</h1>
+          <p class="header-sub">Datos del mes actual</p>
+        </div>
+        <button id="refresh-btn" class="refresh-btn" title="Actualizar datos">↺ Actualizar</button>
+      </header>
+
+      <!-- STATS CARDS -->
+      <section id="stats" class="section">
+        <div class="cards-grid">
+          <div class="card">
+            <span class="card-label">Mensajes este mes</span>
+            <span id="stat-messages" class="card-value">—</span>
+          </div>
+          <div class="card">
+            <span class="card-label">Días activos</span>
+            <span id="stat-days" class="card-value">—</span>
+          </div>
+          <div class="card">
+            <span class="card-label">Promedio diario</span>
+            <span id="stat-avg" class="card-value">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOP QUESTIONS -->
+      <section id="questions" class="section">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <div id="questions-list" class="questions-list">
+          <p class="empty-state">Cargando preguntas...</p>
+        </div>
+      </section>
+
+      <!-- ACTIVITY CHART -->
+      <section id="chart" class="section">
+        <h2 class="section-title">Actividad mensual</h2>
+        <div class="chart-wrapper">
+          <canvas id="activity-chart"></canvas>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

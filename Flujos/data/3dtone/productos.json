@@ -1,0 +1,176 @@
+[
+  {
+    "id": "atril-trompeta",
+    "nombre": "Atril de Trompeta para Móvil",
+    "categoria": "atriles",
+    "instrumento": "trompeta",
+    "descripcion": "Atril magnético diseñado específicamente para trompeta. Sujeta el móvil al instrumento mediante un imán de neodimio de alta potencia y una lámina adhesiva en la funda. Compatible con smartphones de 4 a 7 pulgadas (iOS y Android) y fundas de hasta 3mm de grosor. Pesa menos de 50 gramos. Ideal para músicos de banda que necesitan ver partituras o videos en el ensayo o en la calle.",
+    "palabras_clave": ["trompeta", "atril", "móvil", "imán", "magnético", "partitura", "banda", "música"],
+    "link": "https://3dtone.com/es/product/atril-trompeta-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/01/ATRILES-3DTONE-66-scaled-1000x1000.jpg",
+    "precio": "40,00 €"
+  },
+  {
+    "id": "atril-corneta",
+    "nombre": "Atril de Corneta para Móvil",
+    "categoria": "atriles",
+    "instrumento": "corneta",
+    "descripcion": "Atril magnético diseñado específicamente para corneta. Sistema de sujeción con imán de neodimio y lámina adhesiva para la funda del móvil. Compatible con smartphones de 4 a 7 pulgadas. Pesa menos de 50 gramos.",
+    "palabras_clave": ["corneta", "atril", "móvil", "imán", "magnético", "banda", "música"],
+    "link": "https://3dtone.com/es/product/atril-de-corneta-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/01/Atril-corneta-4-1000x1000.jpg",
+    "precio": "40,00 €"
+  },
+  {
+    "id": "atril-trombon",
+    "nombre": "Atril de Trombón para Móvil",
+    "categoria": "atriles",
+    "instrumento": "trombón",
+    "descripcion": "Atril magnético para trombón. Se acopla al instrumento con un imán de neodimio y lámina adhesiva en la funda del móvil. Compatible con smartphones de 4 a 7 pulgadas, iOS y Android, fundas de hasta 3mm. Perfecto para músicos de banda o charanga.",
+    "palabras_clave": ["trombón", "trombon", "atril", "móvil", "imán", "magnético", "banda"],
+    "link": "https://3dtone.com/es/product/atril-de-trombon-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/01/ATRILES-3DTONE-52-scaled-1000x1000.jpg",
+    "precio": "42,00 €"
+  },
+  {
+    "id": "atril-fliscorno",
+    "nombre": "Atril de Fliscorno para Móvil",
+    "categoria": "atriles",
+    "instrumento": "fliscorno",
+    "descripcion": "Atril magnético para fliscorno. Sistema magnético con imán de neodimio para sujetar el móvil al instrumento. Compatible con smartphones de 4 a 7 pulgadas y fundas de hasta 3mm de grosor.",
+    "palabras_clave": ["fliscorno", "atril", "móvil", "imán", "magnético", "banda", "viento"],
+    "link": "https://3dtone.com/es/product/atril-de-fliscorno-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2026/04/Diseno-sin-titulo-3-1000x1000.png",
+    "precio": "42,00 €"
+  },
+  {
+    "id": "atril-saxofon",
+    "nombre": "Atril de Saxofón para Móvil",
+    "categoria": "atriles",
+    "instrumento": "saxofón",
+    "descripcion": "Atril magnético para saxofón (alto). Permite sujetar el móvil directamente al instrumento para ver partituras o videos. Sistema de imán de neodimio + lámina adhesiva en funda. Compatible con smartphones de 4 a 7 pulgadas.",
+    "palabras_clave": ["saxofón", "saxofon", "saxophone", "alto", "atril", "móvil", "imán", "magnético"],
+    "link": "https://3dtone.com/es/product/atril-de-saxofon-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/01/saxofon-con-atril-3dtone-para-movil-scaled-1000x1000.jpg",
+    "precio": "44,00 €"
+  },
+  {
+    "id": "atril-saxofon-tenor",
+    "nombre": "Atril de Saxofón Tenor para Móvil",
+    "categoria": "atriles",
+    "instrumento": "saxofón tenor",
+    "descripcion": "Atril magnético diseñado específicamente para saxofón tenor. Sistema magnético para sujetar el móvil al instrumento. Compatible con smartphones de 4 a 7 pulgadas. Modelo diferente al del saxofón alto.",
+    "palabras_clave": ["saxofón", "saxofon", "tenor", "saxophone", "atril", "móvil", "imán"],
+    "link": "https://3dtone.com/es/product/atril-de-saxofon-tenor-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2026/01/SAXO-TENOR-NEGRO-1000x1000.jpg",
+    "precio": "44,00 €"
+  },
+  {
+    "id": "atril-bombardino",
+    "nombre": "Atril de Bombardino para Móvil",
+    "categoria": "atriles",
+    "instrumento": "bombardino",
+    "descripcion": "Atril magnético para bombardino. Se fija al instrumento con imán de neodimio de alta potencia. Compatible con smartphones de 4 a 7 pulgadas y fundas de hasta 3mm. Diseñado para músicos de banda.",
+    "palabras_clave": ["bombardino", "atril", "móvil", "imán", "magnético", "banda", "viento metal"],
+    "link": "https://3dtone.com/es/product/atril-de-bombardino-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/01/ATRILES-3DTONE-45-scaled-1000x1000.jpg",
+    "precio": "44,00 €"
+  },
+  {
+    "id": "atril-trombon-campana",
+    "nombre": "Atril Trombón de Campana para Móvil",
+    "categoria": "atriles",
+    "instrumento": "trombón de campana",
+    "descripcion": "Atril magnético para trombón de campana (modelo específico, distinto al trombón estándar). Sistema de imán de neodimio. Compatible con smartphones de 4 a 7 pulgadas.",
+    "palabras_clave": ["trombón", "trombon", "campana", "atril", "móvil", "imán", "banda"],
+    "link": "https://3dtone.com/es/product/atril-trombon-de-campana-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/06/ATRILES-3D-TONE-50-scaled-1000x1000.jpg",
+    "precio": "44,00 €"
+  },
+  {
+    "id": "atril-caja",
+    "nombre": "Atril de Caja para Móvil",
+    "categoria": "atriles",
+    "instrumento": "caja",
+    "descripcion": "Atril magnético para caja (percusión de banda). Sistema de fijación magnético para sujetar el móvil al instrumento durante la actuación o ensayo.",
+    "palabras_clave": ["caja", "percusión", "batería", "atril", "móvil", "imán", "banda"],
+    "link": "https://3dtone.com/es/product/atril-de-caja-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/11/Atril-caixa-7-1000x1000.jpg",
+    "precio": "44,00 €"
+  },
+  {
+    "id": "atril-clarinete",
+    "nombre": "Atril de Clarinete para Móvil",
+    "categoria": "atriles",
+    "instrumento": "clarinete",
+    "descripcion": "Atril magnético diseñado para clarinete. Permite fijar el móvil al instrumento para leer partituras digitales o ver tutoriales. Sistema de imán de neodimio + lámina adhesiva.",
+    "palabras_clave": ["clarinete", "clarinet", "atril", "móvil", "imán", "magnético", "banda", "viento madera"],
+    "link": "https://3dtone.com/es/product/atril-de-clarinete-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/12/CLARINET-ATRIL10-1000x1000.jpg",
+    "precio": "44,00 €"
+  },
+  {
+    "id": "atril-flauta",
+    "nombre": "Atril de Flauta para Móvil",
+    "categoria": "atriles",
+    "instrumento": "flauta",
+    "descripcion": "Atril magnético para flauta travesera. Sistema magnético para sujetar el móvil mientras se toca. Compatible con smartphones de 4 a 7 pulgadas y fundas de hasta 3mm de grosor.",
+    "palabras_clave": ["flauta", "flauta travesera", "atril", "móvil", "imán", "magnético", "viento madera"],
+    "link": "https://3dtone.com/es/product/atril-flauta-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/09/ATRIL-FLAUTA-2-scaled-1000x1000.jpg",
+    "precio": "46,00 €"
+  },
+  {
+    "id": "atril-tuba",
+    "nombre": "Atril de Tuba para Móvil",
+    "categoria": "atriles",
+    "instrumento": "tuba",
+    "descripcion": "Atril magnético para tuba. Diseño adaptado a la geometría específica de la tuba. Sistema de imán de neodimio para una sujeción segura del móvil durante la actuación.",
+    "palabras_clave": ["tuba", "atril", "móvil", "imán", "magnético", "banda", "viento metal", "bajo"],
+    "link": "https://3dtone.com/es/product/atril-de-tuba-para-movil/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/05/ATRILES-3D-TONE-39-scaled-1000x1000.jpg",
+    "precio": "46,00 €"
+  },
+  {
+    "id": "sordina-trompeta",
+    "nombre": "Sordina de Estudio para Trompeta",
+    "categoria": "sordinas",
+    "instrumento": "trompeta",
+    "descripcion": "Sordina silenciosa para trompeta, ideal para practicar en casa sin molestar. Reduce significativamente el volumen del instrumento. Fabricada con impresión 3D de alta calidad. Incluye caja de almacenaje.",
+    "palabras_clave": ["sordina", "trompeta", "silenciosa", "practicar", "estudio", "reducir volumen", "casa", "silencio"],
+    "link": "https://3dtone.com/es/product/sordina-de-estudio-trompeta/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/10/Sordina-trompeta-i-caixa-scaled-1000x1000.jpg",
+    "precio": "60,00 €"
+  },
+  {
+    "id": "sordina-trombon",
+    "nombre": "Sordina de Estudio para Trombón",
+    "categoria": "sordinas",
+    "instrumento": "trombón",
+    "descripcion": "Sordina silenciosa para trombón, ideal para practicar en casa sin molestar a los vecinos. Reduce considerablemente el volumen. Fabricada con impresión 3D. Incluye caja de almacenaje.",
+    "palabras_clave": ["sordina", "trombón", "trombon", "silenciosa", "practicar", "estudio", "reducir volumen", "casa"],
+    "link": "https://3dtone.com/es/product/sordina-de-estudio-para-trombon/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/11/Sordina-trombo-trasera-caixa-scaled-1000x1000.jpg",
+    "precio": "70,00 €"
+  },
+  {
+    "id": "lamina-metalica",
+    "nombre": "Lámina Metálica Grande",
+    "categoria": "accesorios",
+    "descripcion": "Lámina metálica adhesiva adicional. Se adhiere a la funda del móvil para que el imán del atril tenga mejor agarre. Recomendada para fundas muy gruesas o para tener un segundo móvil preparado. Fácil de instalar.",
+    "palabras_clave": ["lámina", "metálica", "adhesiva", "repuesto", "imán", "funda", "accesorio"],
+    "link": "https://3dtone.com/es/product/lamina-metalica-grande/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/01/ATRIL-FLAUTA-18-scaled-1000x1000.jpg",
+    "precio": "2,00 €"
+  },
+  {
+    "id": "anticaidas",
+    "nombre": "Anticaídas para Móvil",
+    "categoria": "accesorios",
+    "descripcion": "Sistema de seguridad adicional para el móvil. Evita caídas accidentales del teléfono durante la actuación. Complemento ideal para los atriles 3dtone, especialmente en entornos de movimiento como desfiles o charangas.",
+    "palabras_clave": ["anticaídas", "seguridad", "caída", "protección", "móvil", "accesorio", "desfile", "charanga"],
+    "link": "https://3dtone.com/es/product/anti-caidas-seguridad-3dtone/",
+    "imagen_url": "https://3dtone.com/wp-content/uploads/2025/09/ANTICAIDAS-1000x1000.jpg",
+    "precio": "4,00 €"
+  }
+]

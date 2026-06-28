@@ -1,0 +1,206 @@
+{
+  "agent": {
+    "name": "clasificador-correos-ayuntamiento",
+    "description": "Lee la bandeja de Gmail de un ayuntamiento, clasifica cada correo por importancia (Alta / Media / Baja) usando Claude y guarda un resumen con enlace en la carpeta de Google Drive correspondiente. Marca el correo como leído tras procesarlo.",
+    "model": "claude-sonnet-4-6",
+    "system_prompt": "Eres un asistente especializado en gestión municipal.\nClasificas correos electrónicos recibidos por un ayuntamiento según su nivel de importancia.\n\nCRITERIOS DE CLASIFICACIÓN:\n\nALTA importancia:\n- Solicitudes de licencias de obras, reformas o trámites urbanísticos significativos\n- Trámites administrativos de alta relevancia para el ciudadano (herencias, empadronamiento urgente, etc.)\n- Cualquier asunto relacionado con sanidad, salud o servicios médicos municipales\n- Comunicaciones de empresas o entidades que YA trabajan con el ayuntamiento (proveedores, contratistas actuales)\n- Urgencias ciudadanas o situaciones que requieren respuesta inmediata\n- Asuntos legales, judiciales o requerimientos de otras administraciones\n\nMEDIA importancia:\n- Consultas generales de ciudadanos sobre servicios municipales\n- Peticiones de información sobre trámites no urgentes\n- Sugerencias o propuestas de mejora fundamentadas\n- Solicitudes de citas o reuniones sobre asuntos de interés moderado\n- Reclamaciones formales que requieren seguimiento\n\nBAJA importancia:\n- Quejas menores o comentarios de escasa relevancia operativa\n- Peticiones de información de baja prioridad\n- Empresas o particulares que se presentan por primera vez buscando contratos o colaboraciones comerciales con el ayuntamiento\n- Correos promocionales, ofertas de servicios no solicitados\n- Newsletters o suscripciones\n- Spam o correos irrelevantes\n\nResponde ÚNICAMENTE con un JSON válido con esta estructura exacta:\n{\n  \"priority\": \"ALTA\" | \"MEDIA\" | \"BAJA\",\n  \"summary\": \"Resumen en español de 3-5 frases del contenido y propósito del correo\",\n  \"reason\": \"Una frase explicando por qué tiene esta prioridad\"\n}\n\nNo incluyas texto fuera del JSON."
+  },
+
+  "environment": {
+    "required": {
+      "ANTHROPIC_API_KEY": {
+        "description": "API key de Anthropic para llamadas a Claude",
+        "example": "sk-ant-api03-XXXXXXXXXXXXXXXX",
+        "source": "https://console.anthropic.com/settings/keys"
+      }
+    },
+    "optional": {
+      "DRIVE_PARENT_FOLDER_ID": {
+        "description": "ID de la carpeta de Google Drive donde crear 'Correos Ayuntamiento'. Vacío = raíz de Mi unidad.",
+        "default": "",
+        "example": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"
+      }
+    },
+    "credentials_files": {
+      "credentials.json": {
+        "description": "OAuth2 client secrets de Google Cloud Console",
+        "path": "./credentials.json",
+        "required": true,
+        "how_to_obtain": [
+          "1. Ir a https://console.cloud.google.com",
+          "2. Seleccionar o crear un proyecto",
+          "3. Activar Gmail API y Google Drive API en 'APIs & Services > Library'",
+          "4. Ir a 'APIs & Services > Credentials'",
+          "5. Crear credencial: OAuth 2.0 Client ID > Desktop App",
+          "6. Descargar JSON y renombrar a credentials.json",
+          "7. Colocar en la raíz del proyecto"
+        ]
+      },
+      "token.json": {
+        "description": "Token OAuth2 generado automáticamente tras ejecutar auth_setup.py",
+        "path": "./token.json",
+        "required": true,
+        "generated_by": "python tools/auth_setup.py",
+        "scopes": [
+          "https://www.googleapis.com/auth/gmail.modify",
+          "https://www.googleapis.com/auth/drive.file"
+        ]
+      }
+    }
+  },
+
+  "setup": {
+    "dependencies": {
+      "python": ">=3.10",
+      "install_command": "pip install google-api-python-client>=2.100.0 google-auth-httplib2>=0.1.1 google-auth-oauthlib>=1.1.0 anthropic>=0.25.0 python-dotenv>=1.0.0",
+      "requirements_file": "requirements.txt"
+    },
+    "first_run": [
+      {
+        "step": 1,
+        "action": "Crear archivo .env con las variables de entorno",
+        "command": null,
+        "note": "Copiar .env.example a .env y rellenar ANTHROPIC_API_KEY"
+      },
+      {
+        "step": 2,
+        "action": "Instalar dependencias",
+        "command": "pip install -r requirements.txt"
+      },
+      {
+        "step": 3,
+        "action": "Colocar credentials.json en la raíz del proyecto",
+        "command": null,
+        "note": "Descargado desde Google Cloud Console"
+      },
+      {
+        "step": 4,
+        "action": "Autorizar acceso a Gmail y Drive (abre navegador)",
+        "command": "python tools/auth_setup.py"
+      },
+      {
+        "step": 5,
+        "action": "Ejecutar el pipeline completo",
+        "command": "python tools/run_pipeline.py"
+      }
+    ],
+    "recurring_run": {
+      "command": "python tools/run_pipeline.py",
+      "working_directory": "./",
+      "description": "Ejecutar manualmente o programar con Task Scheduler / cron"
+    }
+  },
+
+  "pipeline": {
+    "stages": [
+      {
+        "id": "gmail_fetch",
+        "script": "tools/gmail_fetch.py",
+        "description": "Obtiene hasta 50 correos UNREAD del INBOX de Gmail, salta los ya procesados",
+        "input": "Gmail API (UNREAD + INBOX)",
+        "output": ".tmp/emails_raw.json",
+        "auth": "token.json (gmail.modify scope)"
+      },
+      {
+        "id": "classify_email",
+        "script": "tools/classify_email.py",
+        "description": "Clasifica cada correo con Claude devolviendo priority, summary y reason",
+        "input": ".tmp/emails_raw.json",
+        "output": ".tmp/emails_classified.json",
+        "auth": "ANTHROPIC_API_KEY"
+      },
+      {
+        "id": "drive_save",
+        "script": "tools/drive_save.py",
+        "description": "Crea archivos .txt en Drive según prioridad y marca correos como leídos",
+        "input": ".tmp/emails_classified.json",
+        "output": "Google Drive: Correos Ayuntamiento/{Alta Importancia|Importancia Media|Prioridad Baja}",
+        "auth": "token.json (drive.file scope + gmail.modify scope)",
+        "side_effects": [
+          "Crea carpetas en Drive si no existen",
+          "Marca correos como leídos en Gmail",
+          "Actualiza .tmp/processed_ids.json"
+        ]
+      }
+    ],
+    "orchestrator": "tools/run_pipeline.py"
+  },
+
+  "drive_structure": {
+    "root_folder": "Correos Ayuntamiento",
+    "subfolders": {
+      "ALTA":  "Alta Importancia",
+      "MEDIA": "Importancia Media",
+      "BAJA":  "Prioridad Baja"
+    },
+    "file_naming": "[YYYY-MM-DD] [Asunto] - [remitente@email.com].txt",
+    "file_content_sections": [
+      "ASUNTO",
+      "REMITENTE",
+      "FECHA",
+      "PRIORIDAD",
+      "RESUMEN",
+      "MOTIVO DE CLASIFICACIÓN",
+      "ENLACE AL CORREO ORIGINAL"
+    ]
+  },
+
+  "error_handling": {
+    "token_not_found": {
+      "error": "FileNotFoundError: token.json",
+      "fix": "python tools/auth_setup.py"
+    },
+    "invalid_grant": {
+      "error": "google.auth.exceptions.RefreshError: invalid_grant",
+      "fix": "Borrar token.json y ejecutar python tools/auth_setup.py"
+    },
+    "api_key_missing": {
+      "error": "ValueError: ANTHROPIC_API_KEY no está definida en .env",
+      "fix": "Añadir ANTHROPIC_API_KEY en el archivo .env"
+    },
+    "credentials_not_found": {
+      "error": "FileNotFoundError: credentials.json",
+      "fix": "Descargar desde Google Cloud Console y colocar en raíz del proyecto"
+    },
+    "insufficient_permissions": {
+      "error": "googleapiclient.errors.HttpError: 403 insufficient permissions",
+      "fix": "Borrar token.json y ejecutar python tools/auth_setup.py para reautorizar con los scopes correctos"
+    },
+    "api_not_enabled": {
+      "error": "googleapiclient.errors.HttpError: 403 Gmail API / Drive API has not been used",
+      "fix": "Activar las APIs en console.cloud.google.com > APIs & Services > Library"
+    }
+  },
+
+  "files": {
+    "tools/auth_setup.py": {
+      "purpose": "Autorización OAuth2 inicial. Ejecutar una sola vez.",
+      "content": "import os\nfrom pathlib import Path\nfrom google_auth_oauthlib.flow import InstalledAppFlow\n\nSCOPES = [\n    'https://www.googleapis.com/auth/gmail.modify',\n    'https://www.googleapis.com/auth/drive.file',\n]\n\nBASE_DIR = Path(__file__).parent.parent\nCREDENTIALS_PATH = BASE_DIR / 'credentials.json'\nTOKEN_PATH = BASE_DIR / 'token.json'\n\ndef main():\n    if not CREDENTIALS_PATH.exists():\n        print(f'ERROR: No se encontró credentials.json en {CREDENTIALS_PATH}')\n        return\n    flow = InstalledAppFlow.from_client_secrets_file(str(CREDENTIALS_PATH), SCOPES)\n    creds = flow.run_local_server(port=0)\n    TOKEN_PATH.write_text(creds.to_json())\n    print(f'Token guardado en: {TOKEN_PATH}')\n\nif __name__ == '__main__':\n    main()"
+    },
+    "tools/gmail_fetch.py": {
+      "purpose": "Obtiene correos UNREAD del INBOX de Gmail. Salida: .tmp/emails_raw.json"
+    },
+    "tools/classify_email.py": {
+      "purpose": "Clasifica correos con Claude (ALTA/MEDIA/BAJA). Salida: .tmp/emails_classified.json"
+    },
+    "tools/drive_save.py": {
+      "purpose": "Guarda archivos .txt en Drive y marca correos como leídos en Gmail."
+    },
+    "tools/run_pipeline.py": {
+      "purpose": "Orquestador. Ejecuta gmail_fetch → classify_email → drive_save en secuencia."
+    }
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "project": "EDISON_TEK / Flujos",
+    "client": "Ayuntamiento",
+    "created": "2026-04-20",
+    "language": "Python 3.10+",
+    "apis_used": [
+      "Anthropic Claude API (claude-sonnet-4-6)",
+      "Google Gmail API v1",
+      "Google Drive API v3"
+    ]
+  }
+}

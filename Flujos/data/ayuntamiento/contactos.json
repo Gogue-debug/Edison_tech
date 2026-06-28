@@ -1,0 +1,118 @@
+[
+  {
+    "departamento": "Alcaldía",
+    "palabras_clave": ["alcaldía", "alcalde", "alcaldesa", "alcaldia", "alcalde eliana"],
+    "telefono": "96 275 80 30 (ext. 221)",
+    "email": "alcaldia@leliana.es",
+    "responsable": "Salvador Torrent Català — Alcalde de L'Eliana (PSPV-PSOE, mandato 2023–2027)",
+    "ubicacion": "Plaza del País Valencià, 3 — L'Eliana",
+    "observaciones": "Para peticiones ciudadanas, dirigirse a la OAC o al email oac@leliana.es."
+  },
+  {
+    "departamento": "Atención al Ciudadano (OAC)",
+    "palabras_clave": ["atención al ciudadano", "atencion ciudadano", "oac", "información general", "consultas generales", "contacto ayuntamiento"],
+    "telefono": "96 275 80 30",
+    "email": "oac@leliana.es",
+    "ubicacion": "Plaza del País Valencià, 3 — planta baja — L'Eliana",
+    "horario_atencion": "Lunes a viernes: 08:00 a 14:30 h",
+    "cita_previa": "https://www.leliana.es/va/citaprevia",
+    "observaciones": "Primer punto de contacto para cualquier consulta o trámite municipal."
+  },
+  {
+    "departamento": "Urbanismo y Obras",
+    "palabras_clave": ["urbanismo", "obras", "licencias obras", "planeamiento", "urbanístico", "parcelas", "disciplina urbanística"],
+    "telefono": "96 275 80 30 (ext. 321, 322, 323)",
+    "email": "urbanismo@leliana.es",
+    "responsable": "Vicente Zamora Cervera — Concejal de Urbanismo",
+    "ubicacion": "C/ Purísima, 12 — L'Eliana",
+    "horario_atencion": "Con cita previa",
+    "cita_previa": "https://www.leliana.es/va/citaprevia",
+    "observaciones": "Para consultas sobre licencias de obras, planeamiento urbanístico y normativa urbanística."
+  },
+  {
+    "departamento": "Hacienda y Tributos",
+    "palabras_clave": ["hacienda", "tributos", "impuestos", "ibi", "tasa", "recibo", "pagar", "domiciliación", "icio", "tesorería", "deuda municipal", "multa tráfico pago"],
+    "telefono_gestion_tributaria": "96 275 80 30 (ext. 234, 235, 236)",
+    "telefono_tesoreria": "96 275 80 30 (ext. 239, 245, 247)",
+    "email_tesoreria": "tesoreria@leliana.es",
+    "responsable": "José Enrique Martínez Escrivà — Concejal de Hacienda (enrique.escriva@leliana.es)",
+    "ubicacion": "Plaza del País Valencià, 3 y 5 — L'Eliana",
+    "horario_atencion": "Con cita previa",
+    "cita_previa": "https://www.leliana.es/va/citaprevia",
+    "observaciones": "Gestiona IBI, IVTM, plusvalías, ICIO, tasas y precios públicos. Domiciliación y fraccionamiento de deuda disponibles."
+  },
+  {
+    "departamento": "Servicios Sociales",
+    "palabras_clave": ["servicios sociales", "ayudas", "asistencia social", "trabajador social", "dependencia", "vulnerabilidad", "bienestar social"],
+    "telefono_directo": "96 301 33 42",
+    "telefono_centralita": "96 275 80 30 (ext. 331, 333)",
+    "email": "ssapb@leliana.es",
+    "responsable": "Isabel Montaner Borja — Concejala de Bienestar Social (Sumar l'Eliana)",
+    "ubicacion": "C/ Félix Rodríguez de la Fuente, 4 — L'Eliana",
+    "horario_atencion": "Lunes a viernes: 09:00 a 14:00 h; citas preferentemente de 09:00 a 10:00 h",
+    "observaciones": "Atención preferente con cita previa. Urgencias sociales atendidas sin cita."
+  },
+  {
+    "departamento": "Cultura y Educación",
+    "palabras_clave": ["cultura", "educación", "eventos", "actividades culturales", "teatro", "música", "cursos municipales", "becas"],
+    "telefono": "96 275 80 30 (ext. 149 Cultura / ext. 173, 502 Educación)",
+    "responsable": "Eva Santafé Miguel — Concejala de Cultura",
+    "ubicacion": "Plaza del País Valencià, 3 — L'Eliana",
+    "sede_electronica": "https://leliana.sede.dival.es (becas de música y deporte)",
+    "observaciones": "Información sobre agenda cultural, cursos municipales y becas en www.leliana.es."
+  },
+  {
+    "departamento": "Deportes",
+    "palabras_clave": ["deportes", "deporte", "instalaciones deportivas", "pabellón", "piscina", "abono deportivo", "polideportivo"],
+    "telefono": "96 274 00 55",
+    "ubicacion": "Polideportivo Municipal — Av. Polideportiu, s/n — L'Eliana",
+    "reservas": "https://leliana.sede.dival.es",
+    "observaciones": "Información sobre inscripciones en actividades deportivas, abonos y reservas de instalaciones."
+  },
+  {
+    "departamento": "Medio Ambiente y Sostenibilidad",
+    "palabras_clave": ["medio ambiente", "limpieza", "basura", "recogida", "residuos", "reciclaje", "contenedor", "jardines", "zonas verdes", "alumbrado"],
+    "telefono": "96 275 80 30",
+    "responsable": "Cristina Díaz Ocheda — Concejala de Sostenibilidad y Medio Ambiente",
+    "linea_incidencias_residuos": "900 100 310 (gratuito) — recogida de voluminosos y muebles",
+    "linea_verde": "https://www.liniaverdaleliana.com — para reportar incidencias en la vía pública",
+    "ubicacion": "Plaza del País Valencià, 3 — L'Eliana",
+    "observaciones": "Para incidencias de limpieza viaria, jardines y alumbrado usar la Línea Verde: www.liniaverdaleliana.com"
+  },
+  {
+    "departamento": "Policía Local",
+    "palabras_clave": ["policía", "policia", "policía local", "seguridad", "denuncia", "multa tráfico", "accidente", "emergencia"],
+    "telefono_directo": "96 274 07 01",
+    "emergencias": "092 (Policía Local) — 112 (emergencias generales)",
+    "email": "jefaturapolicia@leliana.es",
+    "ubicacion": "C/ Purísima, 12 bajo — 46183 L'Eliana",
+    "horario": "24 horas, 365 días al año",
+    "plantilla": "31 agentes: 2 inspectores, 5 oficiales, 23 agentes",
+    "observaciones": "Para emergencias llame al 092 o 112. Recursos y alegaciones a multas de tráfico tramitables en sede electrónica."
+  },
+  {
+    "departamento": "Empleo y Formación (AEDL)",
+    "palabras_clave": ["empleo", "trabajo", "paro", "formación", "agencia de empleo", "aedl", "cursos empleo"],
+    "telefono": "96 275 80 30 (ext. 180, 341)",
+    "email": "empleo@leliana.es",
+    "ubicacion": "Plaza del Jutge Miquel Comes, s/n — L'Eliana",
+    "observaciones": "Agencia de Empleo y Desarrollo Local. Orientación laboral, cursos de formación y apoyo al emprendimiento."
+  },
+  {
+    "departamento": "Secretaría General",
+    "palabras_clave": ["secretaría", "secretaria", "plenos", "actas", "convocatoria", "junta de gobierno"],
+    "telefono": "96 275 80 30",
+    "email": "alcaldia@leliana.es",
+    "ubicacion": "Plaza del País Valencià, 3 — L'Eliana",
+    "portal_transparencia": "https://transparencia.leliana.es",
+    "observaciones": "Actas de plenos y convocatorias disponibles en el Portal de Transparencia: https://transparencia.leliana.es"
+  },
+  {
+    "departamento": "Oficina de Atención a Extranjeros (OAE)",
+    "palabras_clave": ["extranjeros", "extranjero", "nia", "nie", "inmigrante", "residencia extranjeros"],
+    "telefono": "673 324 068 (también WhatsApp)",
+    "ubicacion": "Plaza del País Valencià, 5 — L'Eliana",
+    "horario_atencion": "Lunes a jueves: 11:00 a 14:00 h",
+    "observaciones": "Atención a ciudadanos extranjeros residentes. Disponible también por WhatsApp en el mismo número."
+  }
+]

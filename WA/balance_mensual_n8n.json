@@ -1,0 +1,267 @@
+{
+  "name": "Balance Mensual de Cuentas - Edison Tek",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📊 Balance Mensual de Cuentas\n\n### Configuración necesaria:\n1. **Google Sheets ID**: Reemplaza `TU_SPREADSHEET_ID_AQUI` en los 3 nodos de Google Sheets\n2. **Hoja `Transacciones`**: Columnas requeridas: `Fecha`, `Cuenta`, `TipoCuenta`, `Descripcion`, `Debe`, `Haber`\n3. **Hoja `Balance_Mensual`**: Se limpia y regenera en cada ejecución\n4. **Email destino**: Actualiza el campo `sendTo` en el nodo Gmail\n\n### Tipos de cuenta válidos:\n`Activo` · `Pasivo` · `Ingreso` · `Egreso`\n\n### Ejecución:\n- **Automática**: Cada día 1 del mes a las 7:00 AM (procesa el mes anterior)\n- **Manual**: Usa el trigger manual para correr en cualquier momento",
+        "height": 360,
+        "width": 480,
+        "color": 5
+      },
+      "id": "note-01",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [80, 40]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Inicio Manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 440]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtDayOfMonth": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "trigger-schedule",
+      "name": "Trigger Dia 1 del Mes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 620]
+    },
+    {
+      "parameters": {
+        "mode": "passThrough",
+        "output": "first"
+      },
+      "id": "merge-triggers",
+      "name": "Combinar Triggers",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [440, 530]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Determina el mes a procesar (mes anterior al actual)\nconst ahora = new Date();\nconst mesAnterior = new Date(ahora.getFullYear(), ahora.getMonth() - 1, 1);\n\nconst anio = mesAnterior.getFullYear();\nconst mes = mesAnterior.getMonth() + 1;\nconst mesStr = mes.toString().padStart(2, '0');\nconst nombreMes = mesAnterior.toLocaleString('es-ES', { month: 'long' });\nconst mesCapitalizado = nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1);\n\n// Último día del mes\nconst ultimoDia = new Date(anio, mes, 0).getDate();\n\nreturn [{\n  json: {\n    anio,\n    mes,\n    mesStr,\n    mesNombre: mesCapitalizado,\n    periodoLabel: `${mesCapitalizado} ${anio}`,\n    fechaInicio: `${anio}-${mesStr}-01`,\n    fechaFin: `${anio}-${mesStr}-${ultimoDia.toString().padStart(2, '0')}`,\n    fechaGeneracion: ahora.toISOString()\n  }\n}];"
+      },
+      "id": "code-periodo",
+      "name": "Definir Periodo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 530]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "documentId": {
+          "__rl": true,
+          "value": "TU_SPREADSHEET_ID_AQUI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Transacciones",
+          "mode": "name"
+        },
+        "filtersUI": {},
+        "options": {
+          "valueRenderMode": "UNFORMATTED_VALUE",
+          "dateTimeRenderOption": "FORMATTED_STRING"
+        }
+      },
+      "id": "gsheets-read",
+      "name": "Leer Transacciones",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [920, 530],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REEMPLAZA_CON_TU_CREDENTIAL_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ── Parámetros del periodo ──────────────────────────────────────\nconst periodo = $('Definir Periodo').first().json;\nconst { fechaInicio, fechaFin, periodoLabel } = periodo;\n\nconst inicio = new Date(fechaInicio + 'T00:00:00');\nconst fin    = new Date(fechaFin   + 'T23:59:59');\n\n// ── Transacciones del mes ────────────────────────────────────────\nconst todas = $input.all().map(i => i.json);\n\nconst delMes = todas.filter(t => {\n  const raw = t.Fecha || t.fecha || t.FECHA || '';\n  if (!raw) return false;\n  // Soporta formatos: YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY\n  let fecha;\n  if (/^\\d{4}-\\d{2}-\\d{2}/.test(raw)) {\n    fecha = new Date(raw.substring(0, 10) + 'T12:00:00');\n  } else if (/^\\d{2}[\\/\\-]\\d{2}[\\/\\-]\\d{4}/.test(raw)) {\n    const partes = raw.substring(0, 10).split(/[\\/\\-]/);\n    fecha = new Date(`${partes[2]}-${partes[1]}-${partes[0]}T12:00:00`);\n  } else {\n    fecha = new Date(raw);\n  }\n  return fecha >= inicio && fecha <= fin;\n});\n\n// ── Agrupar por cuenta ───────────────────────────────────────────\nconst mapa = {};\n\nfor (const t of delMes) {\n  const cuenta     = (t.Cuenta     || t.cuenta     || 'Sin Cuenta').trim();\n  const tipoCuenta = (t.TipoCuenta || t.tipo_cuenta|| 'Otro').trim();\n  const debe  = parseFloat(t.Debe  || t.debe  || 0);\n  const haber = parseFloat(t.Haber || t.haber || 0);\n\n  if (!mapa[cuenta]) {\n    mapa[cuenta] = { cuenta, tipoCuenta, totalDebe: 0, totalHaber: 0, movimientos: 0 };\n  }\n  mapa[cuenta].totalDebe  += debe;\n  mapa[cuenta].totalHaber += haber;\n  mapa[cuenta].movimientos++;\n}\n\n// ── Calcular saldos ──────────────────────────────────────────────\nconst filasCuentas = Object.values(mapa).map(b => ({\n  periodo:      periodoLabel,\n  cuenta:       b.cuenta,\n  tipoCuenta:   b.tipoCuenta,\n  totalDebe:    Math.round(b.totalDebe  * 100) / 100,\n  totalHaber:   Math.round(b.totalHaber * 100) / 100,\n  saldo:        Math.round((b.totalDebe - b.totalHaber) * 100) / 100,\n  movimientos:  b.movimientos\n}));\n\n// ── Totales por categoría ────────────────────────────────────────\nconst sumar = (arr, campo) => arr.reduce((s, r) => s + r[campo], 0);\n\nconst ingresos = filasCuentas.filter(r => r.tipoCuenta === 'Ingreso');\nconst egresos  = filasCuentas.filter(r => r.tipoCuenta === 'Egreso');\nconst activos  = filasCuentas.filter(r => r.tipoCuenta === 'Activo');\nconst pasivos  = filasCuentas.filter(r => r.tipoCuenta === 'Pasivo');\n\nconst totalIngresos  = Math.round(sumar(ingresos, 'totalHaber') * 100) / 100;\nconst totalEgresos   = Math.round(sumar(egresos,  'totalDebe')  * 100) / 100;\nconst utilidadNeta   = Math.round((totalIngresos - totalEgresos) * 100) / 100;\nconst totalActivos   = Math.round(sumar(activos, 'saldo') * 100) / 100;\nconst totalPasivos   = Math.round(sumar(pasivos, 'saldo') * 100) / 100;\n\n// ── Filas separadoras para el reporte ───────────────────────────\nconst fila = (etiqueta, debe, haber, saldo) => ({\n  periodo: periodoLabel, cuenta: etiqueta, tipoCuenta: '',\n  totalDebe: debe, totalHaber: haber, saldo, movimientos: ''\n});\n\nconst filas = [\n  fila('──── ACTIVOS ────', '', '', ''),\n  ...activos,\n  fila('Subtotal Activos', sumar(activos,'totalDebe'), sumar(activos,'totalHaber'), totalActivos),\n  fila('', '', '', ''),\n  fila('──── PASIVOS ────', '', '', ''),\n  ...pasivos,\n  fila('Subtotal Pasivos', sumar(pasivos,'totalDebe'), sumar(pasivos,'totalHaber'), totalPasivos),\n  fila('', '', '', ''),\n  fila('──── INGRESOS ────', '', '', ''),\n  ...ingresos,\n  fila('Subtotal Ingresos', sumar(ingresos,'totalDebe'), totalIngresos, totalIngresos),\n  fila('', '', '', ''),\n  fila('──── EGRESOS ────', '', '', ''),\n  ...egresos,\n  fila('Subtotal Egresos', totalEgresos, sumar(egresos,'totalHaber'), -totalEgresos),\n  fila('', '', '', ''),\n  fila('═══ UTILIDAD NETA ═══', totalEgresos, totalIngresos, utilidadNeta)\n];\n\n// ── Resumen para el email (en el primer item) ────────────────────\nconst filasSalida = filas.map((f, idx) => {\n  const item = { json: { ...f } };\n  if (idx === 0) {\n    item.json._resumen = {\n      periodoLabel,\n      totalTransacciones: delMes.length,\n      totalCuentas: filasCuentas.length,\n      totalIngresos,\n      totalEgresos,\n      utilidadNeta,\n      totalActivos,\n      totalPasivos\n    };\n  }\n  return item;\n});\n\nreturn filasSalida;"
+      },
+      "id": "code-balance",
+      "name": "Calcular Balance",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 530]
+    },
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "value": "TU_SPREADSHEET_ID_AQUI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Balance_Mensual",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "gsheets-clear",
+      "name": "Limpiar Hoja Balance",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1400, 380],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REEMPLAZA_CON_TU_CREDENTIAL_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "TU_SPREADSHEET_ID_AQUI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Balance_Mensual",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Periodo": "={{ $json.periodo }}",
+            "Cuenta": "={{ $json.cuenta }}",
+            "Tipo": "={{ $json.tipoCuenta }}",
+            "Total Debe": "={{ $json.totalDebe }}",
+            "Total Haber": "={{ $json.totalHaber }}",
+            "Saldo": "={{ $json.saldo }}",
+            "Movimientos": "={{ $json.movimientos }}"
+          }
+        },
+        "options": {
+          "valueInputMode": "USER_ENTERED"
+        }
+      },
+      "id": "gsheets-write",
+      "name": "Escribir Balance",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1640, 380],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REEMPLAZA_CON_TU_CREDENTIAL_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Toma solo el primer item que contiene el resumen\nconst items = $input.all();\nconst resumen = items[0]?.json?._resumen || {};\n\nconst {\n  periodoLabel    = 'N/D',\n  totalTransacciones = 0,\n  totalCuentas    = 0,\n  totalIngresos   = 0,\n  totalEgresos    = 0,\n  utilidadNeta    = 0,\n  totalActivos    = 0,\n  totalPasivos    = 0\n} = resumen;\n\nconst fmt = n => `$${Number(n).toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;\nconst colorUtilidad = utilidadNeta >= 0 ? '#27ae60' : '#e74c3c';\nconst iconoUtilidad = utilidadNeta >= 0 ? '📈' : '📉';\n\nconst html = `\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <style>\n    body { font-family: Arial, sans-serif; color: #333; max-width: 600px; margin: auto; }\n    h1   { background: #2c3e50; color: white; padding: 16px 20px; border-radius: 6px; margin: 0 0 20px; }\n    h2   { color: #2c3e50; border-bottom: 2px solid #2c3e50; padding-bottom: 6px; }\n    table{ border-collapse: collapse; width: 100%; margin-bottom: 20px; }\n    th   { background: #2c3e50; color: white; padding: 10px 14px; text-align: left; }\n    td   { padding: 9px 14px; border-bottom: 1px solid #ecf0f1; }\n    tr:nth-child(even) td { background: #f8f9fa; }\n    .positive { color: #27ae60; font-weight: bold; }\n    .negative { color: #e74c3c; font-weight: bold; }\n    .footer   { color: #999; font-size: 11px; text-align: center; margin-top: 24px; }\n    .tag      { display: inline-block; background: #ecf0f1; border-radius: 4px; padding: 2px 8px; font-size: 12px; }\n  </style>\n</head>\n<body>\n  <h1>📊 Balance Mensual &nbsp; <span style=\"font-size:0.75em;\">${periodoLabel}</span></h1>\n\n  <h2>Resumen Ejecutivo</h2>\n  <table>\n    <tr><th>Concepto</th><th>Valor</th></tr>\n    <tr><td>💰 Total Ingresos</td><td class=\"positive\">${fmt(totalIngresos)}</td></tr>\n    <tr><td>💸 Total Egresos</td><td class=\"negative\">${fmt(totalEgresos)}</td></tr>\n    <tr style=\"background:#fff3cd;\"><td><strong>${iconoUtilidad} Utilidad Neta</strong></td><td style=\"color:${colorUtilidad}; font-weight:bold;\">${fmt(utilidadNeta)}</td></tr>\n  </table>\n\n  <h2>Balance General</h2>\n  <table>\n    <tr><th>Concepto</th><th>Valor</th></tr>\n    <tr><td>🏦 Total Activos</td><td class=\"positive\">${fmt(totalActivos)}</td></tr>\n    <tr><td>📋 Total Pasivos</td><td class=\"negative\">${fmt(totalPasivos)}</td></tr>\n    <tr><td>⚖️ Patrimonio Neto</td><td><strong>${fmt(totalActivos - totalPasivos)}</strong></td></tr>\n  </table>\n\n  <h2>Estadísticas del Periodo</h2>\n  <table>\n    <tr><th>Métrica</th><th>Valor</th></tr>\n    <tr><td>📝 Transacciones procesadas</td><td>${totalTransacciones}</td></tr>\n    <tr><td>🗂️ Cuentas con movimiento</td><td>${totalCuentas}</td></tr>\n  </table>\n\n  <p class=\"footer\">\n    Reporte generado automáticamente · Edison Tek ·\n    ${new Date().toLocaleString('es-CO', { dateStyle: 'long', timeStyle: 'short' })}\n  </p>\n</body>\n</html>`;\n\nreturn [{\n  json: {\n    asunto: `📊 Balance Mensual ${periodoLabel} - Edison Tek`,\n    htmlBody: html,\n    periodoLabel,\n    utilidadNeta\n  }\n}];"
+      },
+      "id": "code-email",
+      "name": "Preparar Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1400, 680]
+    },
+    {
+      "parameters": {
+        "sendTo": "contabilidad@tuempresa.com",
+        "subject": "={{ $json.asunto }}",
+        "message": "={{ $json.htmlBody }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "no-reply@tuempresa.com"
+        }
+      },
+      "id": "gmail-send",
+      "name": "Enviar Reporte Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1640, 680],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REEMPLAZA_CON_TU_CREDENTIAL_GMAIL",
+          "name": "Gmail"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Inicio Manual": {
+      "main": [
+        [{ "node": "Combinar Triggers", "type": "main", "index": 0 }]
+      ]
+    },
+    "Trigger Dia 1 del Mes": {
+      "main": [
+        [{ "node": "Combinar Triggers", "type": "main", "index": 1 }]
+      ]
+    },
+    "Combinar Triggers": {
+      "main": [
+        [{ "node": "Definir Periodo", "type": "main", "index": 0 }]
+      ]
+    },
+    "Definir Periodo": {
+      "main": [
+        [{ "node": "Leer Transacciones", "type": "main", "index": 0 }]
+      ]
+    },
+    "Leer Transacciones": {
+      "main": [
+        [{ "node": "Calcular Balance", "type": "main", "index": 0 }]
+      ]
+    },
+    "Calcular Balance": {
+      "main": [
+        [
+          { "node": "Limpiar Hoja Balance", "type": "main", "index": 0 },
+          { "node": "Preparar Email", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Limpiar Hoja Balance": {
+      "main": [
+        [{ "node": "Escribir Balance", "type": "main", "index": 0 }]
+      ]
+    },
+    "Preparar Email": {
+      "main": [
+        [{ "node": "Enviar Reporte Email", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "instanceId": "edison-tek-balance-mensual"
+  },
+  "id": "balance-mensual-v1",
+  "tags": [
+    { "id": "tag-1", "name": "contabilidad" },
+    { "id": "tag-2", "name": "balance-mensual" },
+    { "id": "tag-3", "name": "edison-tek" }
+  ]
+}

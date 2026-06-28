@@ -1,0 +1,146 @@
+[
+  {
+    "nombre": "Empadronamiento",
+    "palabras_clave": ["empadronamiento", "empadronar", "padrón", "padronal", "domicilio", "residencia", "vecino", "alta padrón"],
+    "descripcion": "Inscripción en el Padrón Municipal de Habitantes de L'Eliana. Obligatorio para todos los residentes en el municipio.",
+    "pasos": [
+      "1. Con certificado digital: tramitar directamente en la sede electrónica https://leliana.sede.dival.es (instantáneo)",
+      "2. Sin certificado digital: solicitar cita previa en https://www.leliana.es/va/citaprevia o llamando al 96 275 80 30",
+      "3. Acudir en la fecha indicada a la OAC (Pl. País Valencià, 3) con la documentación requerida",
+      "4. El empadronamiento se formaliza en el mismo momento de la cita"
+    ],
+    "requisitos": [
+      "DNI, NIE o pasaporte en vigor (original y fotocopia)",
+      "Contrato de alquiler o escritura de propiedad de la vivienda (original y fotocopia)",
+      "Si es vivienda ajena: autorización del titular y fotocopia de su DNI",
+      "En caso de menores: libro de familia o certificado de nacimiento"
+    ],
+    "plazo_resolucion": "Inmediato (presencial o con certificado digital)",
+    "coste": "Gratuito",
+    "sede_electronica": "https://leliana.sede.dival.es",
+    "cita_previa": "https://www.leliana.es/va/citaprevia",
+    "telefono": "96 275 80 30",
+    "observaciones": "El certificado de empadronamiento puede solicitarse posteriormente por sede electrónica o en la OAC."
+  },
+  {
+    "nombre": "Certificado de empadronamiento",
+    "palabras_clave": ["certificado", "certificado empadronamiento", "volante", "volante padronal", "certificado residencia"],
+    "descripcion": "Documento que acredita la residencia y domicilio habitual en L'Eliana.",
+    "pasos": [
+      "1. Por sede electrónica: https://leliana.sede.dival.es (con DNI electrónico, certificado digital o Cl@ve) — se descarga al instante",
+      "2. Presencialmente: solicitar cita previa y acudir a la OAC (Pl. País Valencià, 3)"
+    ],
+    "requisitos": [
+      "Estar empadronado en L'Eliana",
+      "DNI, NIE o pasaporte del solicitante"
+    ],
+    "plazo_resolucion": "Instantáneo (sede electrónica) o en el momento de la cita (presencial)",
+    "coste": "Gratuito",
+    "sede_electronica": "https://leliana.sede.dival.es",
+    "cita_previa": "https://www.leliana.es/va/citaprevia",
+    "observaciones": "Tiene validez de 3 meses. Para trámites con otras administraciones puede requerirse compulsa."
+  },
+  {
+    "nombre": "Cita previa atención al ciudadano",
+    "palabras_clave": ["cita", "cita previa", "pedir cita", "solicitar cita", "turno", "hora", "cita ayuntamiento"],
+    "descripcion": "Solicitud de cita previa para ser atendido en las oficinas del Ajuntament de L'Eliana.",
+    "pasos": [
+      "1. Por internet: https://www.leliana.es/va/citaprevia — disponible 24h",
+      "2. Por teléfono: 96 275 80 30 en horario de atención (L-V 8:00–14:30 h)",
+      "3. Seleccionar el tipo de gestión y la fecha disponible",
+      "4. Confirmar la cita — recibirá código de confirmación"
+    ],
+    "gestiones_disponibles": [
+      "Urbanismo y licencias",
+      "Tributos y hacienda",
+      "Padrón municipal",
+      "Servicios municipales",
+      "Registro de documentos",
+      "DNI y pasaporte (Policía Nacional, aprox. 1 vez al mes)"
+    ],
+    "plazo_resolucion": "Confirmación inmediata",
+    "coste": "Gratuito",
+    "url_cita": "https://www.leliana.es/va/citaprevia",
+    "telefono": "96 275 80 30"
+  },
+  {
+    "nombre": "Licencia de obra menor",
+    "palabras_clave": ["obra menor", "reforma", "licencia obra", "permiso reforma", "licencia obras", "obra en casa", "reformar", "obras menores"],
+    "descripcion": "Autorización para obras de escasa entidad técnica en L'Eliana: pequeñas reformas interiores, cambio de revestimientos, pintura de fachada, etc.",
+    "pasos": [
+      "1. Tramitar por sede electrónica https://leliana.sede.dival.es o solicitar cita en Urbanismo",
+      "2. Presentar la documentación requerida",
+      "3. Los técnicos municipales revisan la solicitud",
+      "4. Se emite resolución de concesión o denegación"
+    ],
+    "requisitos": [
+      "Impreso de solicitud (disponible en la web o sede electrónica)",
+      "Descripción detallada de las obras",
+      "Presupuesto firmado por empresa o autónomo",
+      "Fotografías del estado actual si afecta a elementos visibles desde la vía pública"
+    ],
+    "plazo_resolucion": "30 días hábiles desde presentación completa",
+    "coste": "Tasa municipal según ordenanza fiscal (calculada sobre el presupuesto de obra)",
+    "contacto": "Urbanismo: 96 275 80 30 ext. 321/322/323 — urbanismo@leliana.es",
+    "presencial": "C/ Purísima, 12 — L'Eliana (con cita previa)",
+    "sede_electronica": "https://leliana.sede.dival.es"
+  },
+  {
+    "nombre": "Licencia de obra mayor",
+    "palabras_clave": ["obra mayor", "construcción", "edificación", "licencia construcción", "nueva construcción", "demolición", "ampliación"],
+    "descripcion": "Autorización para obras de nueva construcción, ampliación, reforma integral o demolición en L'Eliana.",
+    "pasos": [
+      "1. Consultar viabilidad urbanística con el departamento de Urbanismo (C/ Purísima, 12)",
+      "2. Redactar proyecto técnico firmado por arquitecto o aparejador colegiado",
+      "3. Presentar solicitud con proyecto visado: en sede electrónica o presencialmente en Urbanismo",
+      "4. Pago de tasas e ICIO (Impuesto sobre Construcciones)",
+      "5. Revisión por servicios técnicos municipales"
+    ],
+    "requisitos": [
+      "Proyecto técnico completo firmado y visado por técnico competente",
+      "Estudio de seguridad y salud",
+      "Solicitud normalizada",
+      "Justificante del pago de tasas"
+    ],
+    "plazo_resolucion": "3 meses desde presentación completa",
+    "coste": "ICIO: porcentaje sobre el presupuesto de ejecución. Consultar ordenanza fiscal vigente.",
+    "contacto": "Urbanismo: 96 275 80 30 ext. 321/322/323 — urbanismo@leliana.es",
+    "presencial": "C/ Purísima, 12 — L'Eliana (con cita previa)",
+    "sede_electronica": "https://leliana.sede.dival.es"
+  },
+  {
+    "nombre": "Declaración responsable de actividad",
+    "palabras_clave": ["actividad", "apertura", "local comercial", "negocio", "declaración responsable", "abrir negocio", "apertura local", "licencia actividad"],
+    "descripcion": "Comunicación previa al Ajuntament de L'Eliana para iniciar actividades comerciales, de servicios o industriales de escaso impacto ambiental.",
+    "pasos": [
+      "1. Verificar compatibilidad urbanística del local con el Departamento de Actividades (ext. 127/319)",
+      "2. Presentar declaración responsable con documentación técnica por sede electrónica o presencialmente",
+      "3. La actividad puede iniciarse desde el momento de la presentación, sin esperar resolución"
+    ],
+    "requisitos": [
+      "Declaración responsable normalizada",
+      "Memoria técnica descriptiva de la actividad",
+      "Certificado técnico de adecuación del local",
+      "Contrato de alquiler o título de propiedad del local"
+    ],
+    "plazo_resolucion": "Inicio inmediato; el Ayuntamiento tiene 3 meses para inspeccionar",
+    "coste": "Tasa municipal según ordenanza",
+    "contacto": "Actividades/Licencias: 96 275 80 30 ext. 127/319",
+    "sede_electronica": "https://leliana.sede.dival.es"
+  },
+  {
+    "nombre": "Acceso a la información pública",
+    "palabras_clave": ["información pública", "transparencia", "documentos municipales", "expediente", "solicitar información"],
+    "descripcion": "Derecho de cualquier ciudadano a acceder a la información pública del Ajuntament de L'Eliana (Ley 19/2013 de Transparencia).",
+    "pasos": [
+      "1. Presentar solicitud por sede electrónica https://leliana.sede.dival.es o presencialmente en el Registro General",
+      "2. Identificar la información solicitada (no es necesario justificar el motivo)",
+      "3. El Ayuntamiento dispone de 1 mes para resolver"
+    ],
+    "plazo_resolucion": "1 mes (prorrogable a 2 meses si la información es compleja)",
+    "coste": "Gratuito",
+    "portal_transparencia": "https://transparencia.leliana.es",
+    "sede_electronica": "https://leliana.sede.dival.es",
+    "observaciones": "Las actas de plenos y documentos de gobierno local están disponibles en https://transparencia.leliana.es"
+  }
+]

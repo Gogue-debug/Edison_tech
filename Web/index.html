@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Edison Tech — Automatizaciones con Inteligencia Artificial. Eliminamos la ineficiencia operativa de tu empresa con soluciones IA a medida." />
+  <meta name="theme-color" content="#19385C" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Edison Tech — Automatizaciones con IA" />
+  <meta property="og:description" content="Iluminamos tus procesos de negocio. Automatización empresarial con Inteligencia Artificial." />
+  <meta property="og:image" content="Logo completo.png" />
+  <title>Edison Tech — Automatizaciones con IA</title>
+
+  <!-- Favicon inline SVG -->
+  <link rel="icon" href="Logo completo.png" type="image/png" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/intro-hscroll.css" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════ LOGO INTRO ANIMATION ══════════════════ -->
+  <div id="logoIntro" class="logo-intro">
+
+    <!-- Sonar rings emanating from logo -->
+    <div class="intro-sonar">
+      <span class="sonar-ring" style="--d:0s"></span>
+      <span class="sonar-ring" style="--d:0.7s"></span>
+      <span class="sonar-ring" style="--d:1.4s"></span>
+      <span class="sonar-ring" style="--d:2.1s"></span>
+    </div>
+
+    <!-- Logo container (3D tilt interactive) -->
+    <div class="intro-logo-wrap" id="introLogoWrap">
+      <img src="Logo completo.png" id="introLogoImg" class="intro-logo-img" alt="Edison Tech" />
+    </div>
+
+    <!-- Typewriter tagline -->
+    <div class="intro-typed-wrap">
+      <span id="introTyped"></span><span class="intro-cursor" id="introCursor">|</span>
+    </div>
+
+    <!-- Click hint -->
+    <p class="intro-click-hint" id="introHint">— Haz clic para entrar —</p>
+
+    <!-- Skip button -->
+    <button id="introSkip" class="intro-skip-btn">
+      <i class="fa-solid fa-forward-fast"></i>&nbsp;Saltar
+    </button>
+  </div>
+
+  <!-- ══════════════════════ OVERLAY MOBILE NAV ══════════════════════ -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ══════════════════════════ NAVBAR ══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <img src="Logo completo.png" alt="Edison Tech Logo" id="navLogo" />
+      </a>
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="quienes-somos.html">¿Quiénes somos?</a></li>
+        <li><a href="trabaja-con-nosotros.html" class="navbar-cta">Trabaja con nosotros</a></li>
+        <li><a href="portal/index.html" class="navbar-portal-link"><i class="fa-solid fa-lock"></i> Portal</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════ HERO ═════════════════════════════════ -->
+  <section class="hero circuit-bg" id="hero">
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Glowing orbs -->
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+
+    <div class="container hero-content">
+      <div class="hero-badge reveal">
+        <i class="fa-solid fa-bolt"></i>
+        Impulsados por Inteligencia Artificial
+      </div>
+
+      <h1 class="hero-title reveal reveal-delay-1">
+        Iluminamos tus<br />
+        <span class="title-highlight">Procesos de Negocio</span>
+      </h1>
+
+      <p class="hero-subtitle reveal reveal-delay-2">
+        Atacamos la <strong>ineficiencia operativa</strong> de tu empresa mediante soluciones de
+        automatización con IA diseñadas a medida. Más velocidad, menos errores, mayor rentabilidad.
+      </p>
+
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="trabaja-con-nosotros.html" class="btn btn-primary">
+          <i class="fa-solid fa-rocket"></i> Empieza hoy
+        </a>
+        <a href="quienes-somos.html" class="btn btn-outline">
+          <i class="fa-solid fa-users"></i> Conoce el equipo
+        </a>
+      </div>
+
+      <div class="hero-stats reveal reveal-delay-4">
+        <div class="stat">
+          <span class="stat-num" data-target="80">0</span><span class="stat-suffix">%</span>
+          <p>Reducción de tareas manuales</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="3">0</span><span class="stat-suffix">x</span>
+          <p>Mayor velocidad operativa</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="100">0</span><span class="stat-suffix">%</span>
+          <p>Personalizado para tu empresa</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <a href="#que-hacemos" class="scroll-indicator" aria-label="Desplazarse hacia abajo">
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <!-- ══════════════════════ ¿QUÉ HACEMOS? ═══════════════════════════ -->
+  <section class="section-light" id="que-hacemos">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Nuestras Soluciones</span>
+        <h2 class="section-title">¿Qué hacemos?</h2>
+        <div class="divider-gold"></div>
+        <p class="section-subtitle" style="margin:0 auto;">
+          Transformamos la ineficiencia operativa en ventaja competitiva.
+          Diseñamos sistemas inteligentes que trabajan por ti las 24 horas.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="card-icon-wrap">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <h3>Automatización de Procesos</h3>
+          <p>
+            Identificamos los cuellos de botella en tus flujos de trabajo y los reemplazamos
+            con sistemas automatizados que operan sin intervención humana.
+          </p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> Eliminación de tareas repetitivas</li>
+            <li><i class="fa-solid fa-check"></i> Integración entre sistemas existentes</li>
+            <li><i class="fa-solid fa-check"></i> Reportes y alertas automáticas</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card service-card--featured reveal reveal-delay-2">
+          <div class="featured-badge">Más solicitado</div>
+          <div class="card-icon-wrap">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <h3>Agentes con IA</h3>
+          <p>
+            Desplegamos agentes inteligentes que piensan, deciden y actúan en nombre de tu
+            empresa, gestionando desde atención al cliente hasta análisis de datos complejos.
+          </p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> Atención al cliente 24/7</li>
+            <li><i class="fa-solid fa-check"></i> Toma de decisiones autónoma</li>
+            <li><i class="fa-solid fa-check"></i> Aprendizaje continuo</li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="card-icon-wrap">
+            <i class="fa-solid fa-plug"></i>
+          </div>
+          <h3>Integración de Sistemas</h3>
+          <p>
+            Conectamos tus herramientas, CRMs, ERPs y plataformas digitales para que toda
+            tu información fluya de forma coherente y en tiempo real.
+          </p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> APIs y webhooks a medida</li>
+            <li><i class="fa-solid fa-check"></i> Sincronización en tiempo real</li>
+            <li><i class="fa-solid fa-check"></i> Dashboard centralizado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ HORIZONTAL SCROLL ══════════════════════════ -->
+  <section class="h-scroll-section" id="industrias">
+
+    <!-- DESKTOP: sticky pinned horizontal track -->
+    <div class="h-scroll-sticky" id="hScrollSticky">
+
+      <!-- Section label top-left -->
+      <div class="h-scroll-label">
+        <span class="section-label" style="color:var(--gold);">Casos de uso</span>
+        <h2 class="h-scroll-title">IA que transforma <span>industrias</span></h2>
+      </div>
+
+      <!-- Horizontal track -->
+      <div class="h-scroll-viewport">
+        <div class="h-scroll-track" id="hScrollTrack">
+
+          <!-- Panel 1: Atención al Cliente -->
+          <div class="h-panel" data-accent="#74A7C7">
+            <div class="h-panel-num">01</div>
+            <div class="h-panel-inner">
+              <div class="h-panel-icon" style="--accent:#74A7C7;">
+                <i class="fa-solid fa-headset"></i>
+              </div>
+              <span class="h-panel-tag">Atención al Cliente</span>
+              <h3 class="h-panel-title">Soporte inteligente<br /><em>24/7 sin pausas</em></h3>
+              <p class="h-panel-desc">Agentes IA que resuelven consultas de forma inmediata y personalizada. Tu equipo humano se reserva para los casos que realmente necesitan empatía y criterio.</p>
+              <div class="h-panel-stat">
+                <span class="h-stat-big" style="color:#74A7C7;">80%</span>
+                <span class="h-stat-label">de consultas resueltas<br/>automáticamente</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Ventas & CRM -->
+          <div class="h-panel" data-accent="#C89938">
+            <div class="h-panel-num">02</div>
+            <div class="h-panel-inner">
+              <div class="h-panel-icon" style="--accent:#C89938;">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <span class="h-panel-tag">Ventas & CRM</span>
+              <h3 class="h-panel-title">Leads cualificados<br /><em>en piloto automático</em></h3>
+              <p class="h-panel-desc">Seguimiento automático de oportunidades, propuestas personalizadas y alertas en tiempo real. Tu equipo comercial cierra, no administra.</p>
+              <div class="h-panel-stat">
+                <span class="h-stat-big" style="color:#C89938;">3×</span>
+                <span class="h-stat-label">más oportunidades cerradas<br/>sin aumentar el equipo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Operaciones -->
+          <div class="h-panel" data-accent="#74A7C7">
+            <div class="h-panel-num">03</div>
+            <div class="h-panel-inner">
+              <div class="h-panel-icon" style="--accent:#74A7C7;">
+                <i class="fa-solid fa-gears"></i>
+              </div>
+              <span class="h-panel-tag">Operaciones</span>
+              <h3 class="h-panel-title">Back-office que<br /><em>nunca descansa</em></h3>
+              <p class="h-panel-desc">Generación de informes, procesamiento de documentos y coordinación interdepartamental totalmente automatizadas. Cero papeleo manual.</p>
+              <div class="h-panel-stat">
+                <span class="h-stat-big" style="color:#74A7C7;">−70%</span>
+                <span class="h-stat-label">de horas en tareas<br/>administrativas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: RRHH -->
+          <div class="h-panel" data-accent="#e0b355">
+            <div class="h-panel-num">04</div>
+            <div class="h-panel-inner">
+              <div class="h-panel-icon" style="--accent:#e0b355;">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <span class="h-panel-tag">Recursos Humanos</span>
+              <h3 class="h-panel-title">Talento gestionado<br /><em>de forma inteligente</em></h3>
+              <p class="h-panel-desc">Cribado automático de CVs, programación de entrevistas y onboarding personalizado. Foco en las personas, no en el papeleo.</p>
+              <div class="h-panel-stat">
+                <span class="h-stat-big" style="color:#e0b355;">90%</span>
+                <span class="h-stat-label">menos tiempo en<br/>selección de personal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 5: Finanzas -->
+          <div class="h-panel" data-accent="#74A7C7">
+            <div class="h-panel-num">05</div>
+            <div class="h-panel-inner">
+              <div class="h-panel-icon" style="--accent:#74A7C7;">
+                <i class="fa-solid fa-coins"></i>
+              </div>
+              <span class="h-panel-tag">Finanzas</span>
+              <h3 class="h-panel-title">Control financiero<br /><em>sin errores humanos</em></h3>
+              <p class="h-panel-desc">Conciliación bancaria, gestión de facturas y alertas de desviación presupuestaria en tiempo real. La precisión que no puede depender de la fatiga.</p>
+              <div class="h-panel-stat">
+                <span class="h-stat-big" style="color:#74A7C7;">0</span>
+                <span class="h-stat-label">errores de conciliación<br/>manual</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end track -->
+      </div><!-- end viewport -->
+
+      <!-- Progress bar -->
+      <div class="h-progress-bar">
+        <div class="h-progress-fill" id="hProgressFill"></div>
+      </div>
+
+      <!-- Panel counter -->
+      <div class="h-panel-counter">
+        <span id="hCurrentPanel">1</span>&nbsp;/&nbsp;<span id="hTotalPanels">5</span>
+      </div>
+
+      <!-- Scroll down hint -->
+      <div class="h-scroll-down-hint" id="hScrollDownHint">
+        <i class="fa-solid fa-computer-mouse"></i>
+        <span>Sigue bajando para explorar</span>
+      </div>
+
+    </div><!-- end sticky -->
+
+    <!-- MOBILE fallback: vertical cards -->
+    <div class="h-mobile-fallback">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label">Casos de uso</span>
+          <h2 class="section-title text-white">IA que transforma industrias</h2>
+          <div class="divider-gold"></div>
+        </div>
+        <div class="h-mobile-grid">
+          <div class="h-mobile-card"><i class="fa-solid fa-headset" style="color:#74A7C7;"></i><h3>Atención al Cliente</h3><p>El 80% de consultas resueltas automáticamente. Disponible 24/7.</p></div>
+          <div class="h-mobile-card"><i class="fa-solid fa-chart-line" style="color:#C89938;"></i><h3>Ventas & CRM</h3><p>Leads cualificados 3× más rápido sin aumentar el equipo comercial.</p></div>
+          <div class="h-mobile-card"><i class="fa-solid fa-gears" style="color:#74A7C7;"></i><h3>Operaciones</h3><p>Reduce un 70% las horas en tareas administrativas repetitivas.</p></div>
+          <div class="h-mobile-card"><i class="fa-solid fa-users" style="color:#e0b355;"></i><h3>Recursos Humanos</h3><p>Selección de personal un 90% más rápida con cribado automático.</p></div>
+          <div class="h-mobile-card"><i class="fa-solid fa-coins" style="color:#74A7C7;"></i><h3>Finanzas</h3><p>Conciliación automática y cero errores en la gestión financiera.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════ ¿POR QUÉ EDISON TECH? ══════════════════════ -->
+  <section class="section-dark circuit-bg" id="por-que">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label" style="color:var(--gold);">Nuestra Ventaja</span>
+        <h2 class="section-title text-white">¿Por qué Edison Tech?</h2>
+        <div class="divider-gold"></div>
+        <p class="section-subtitle text-white" style="opacity:0.75;margin:0 auto;">
+          No somos un proveedor de software genérico. Somos tu socio estratégico en la transformación digital.
+        </p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Soluciones a Medida</h3>
+          <p>Cada empresa es única. Analizamos tu operación en profundidad y diseñamos una solución adaptada a tu realidad.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Implementación Rápida</h3>
+          <p>Nuestro enfoque ágil permite ver resultados en semanas, no meses. Priorizamos el impacto inmediato.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Seguridad & Confianza</h3>
+          <p>Tus datos y procesos están protegidos. Trabajamos con los más altos estándares de seguridad y confidencialidad.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-4">
+          <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>Soporte Continuo</h3>
+          <p>No desaparecemos tras la implementación. Te acompañamos, mejoramos y optimizamos tu solución continuamente.</p>
+        </div>
+      </div>
+
+      <!-- Metrics banner -->
+      <div class="metrics-banner reveal">
+        <div class="metric">
+          <i class="fa-solid fa-industry"></i>
+          <span>Múltiples sectores atendidos</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric">
+          <i class="fa-solid fa-clock"></i>
+          <span>Resultados desde la semana 1</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>ROI positivo garantizado</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ PROCESO ═════════════════════════════════ -->
+  <section class="section-light" id="proceso">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Metodología</span>
+        <h2 class="section-title">Cómo trabajamos</h2>
+        <div class="divider-gold"></div>
+      </div>
+
+      <div class="steps-timeline">
+        <div class="step reveal reveal-delay-1">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Diagnóstico</h3>
+            <p>Analizamos tu operación actual, mapeamos procesos e identificamos los puntos de mayor ineficiencia y potencial de mejora.</p>
+          </div>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>Diseño de Solución</h3>
+            <p>Diseñamos la arquitectura de la solución IA: agentes, flujos de automatización e integraciones necesarias.</p>
+          </div>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Implementación</h3>
+            <p>Desarrollamos e implementamos la solución de forma ágil, con validaciones continuas y ajustes en tiempo real.</p>
+          </div>
+        </div>
+        <div class="step reveal reveal-delay-4">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h3>Optimización Continua</h3>
+            <p>Monitorizamos el rendimiento, recogemos feedback y mejoramos continuamente para maximizar el retorno de tu inversión.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ CTA ══════════════════════════════════ -->
+  <section class="cta-section reveal">
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <h2>¿Listo para transformar tu empresa?</h2>
+        <p>Da el primer paso. Cuéntanos tu reto y diseñaremos la solución perfecta para ti.</p>
+      </div>
+      <a href="trabaja-con-nosotros.html" class="btn btn-navy">
+        <i class="fa-solid fa-paper-plane"></i> Contáctanos ahora
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <img src="Logo completo.png" alt="Edison Tech Logo" />
+          <p>Iluminamos tus procesos de negocio mediante soluciones de automatización e inteligencia artificial diseñadas a medida.</p>
+          <div class="social-links" style="margin-top:1.2rem;">
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Pages -->
+        <div class="footer-col">
+          <h4>Páginas</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="quienes-somos.html">¿Quiénes somos?</a></li>
+            <li><a href="trabaja-con-nosotros.html">Trabaja con nosotros</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:edisontechcontact@gmail.com"><i class="fa-solid fa-envelope" style="margin-right:0.4rem;"></i>edisontechcontact@gmail.com</a></li>
+            <li><a href="trabaja-con-nosotros.html"><i class="fa-solid fa-rocket" style="margin-right:0.4rem;"></i>Solicitar automatización</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Edison Tech. Todos los derechos reservados.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Política de privacidad</a>
+          <a href="#">Términos de uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

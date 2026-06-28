@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agente de Facturación — Anguila.AI</title>
+
+  <!--
+    INSTALACIÓN EN LA WEB DE ANGUILA:
+    Opción A — página independiente: sube este archivo tal cual a tu servidor.
+    Opción B — embed en otra página: copia el contenido de <style> y <body> donde necesites.
+
+    Ajusta API_URL más abajo si cambia la IP o el dominio del servidor.
+  -->
+
+  <style>
+    /* ── Reset mínimo ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Variables de marca — ajusta aquí ────────────────────────────── */
+    :root {
+      --color-primary:   #1a1a2e;
+      --color-accent:    #e94560;
+      --color-bg:        #f4f6fb;
+      --color-surface:   #ffffff;
+      --color-border:    #e0e4ef;
+      --color-text:      #1a1a2e;
+      --color-muted:     #6b7280;
+      --color-success:   #10b981;
+      --radius:          12px;
+      --shadow:          0 4px 24px rgba(0,0,0,0.08);
+      --font:            -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 48px;
+    }
+
+    /* ── Cabecera ─────────────────────────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      margin-top: 8px;
+      color: var(--color-muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* ── Contenedor principal ─────────────────────────────────────────── */
+    .chat-container {
+      width: 100%;
+      max-width: 760px;
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Zona de subida ───────────────────────────────────────────────── */
+    .upload-zone {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius);
+      margin: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .upload-zone:hover,
+    .upload-zone.drag-over {
+      border-color: var(--color-accent);
+      background: #fff5f7;
+    }
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .upload-icon {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .upload-zone p {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .upload-zone strong {
+      color: var(--color-accent);
+    }
+
+    /* ── Archivo seleccionado ─────────────────────────────────────────── */
+    .file-info {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin: 0 24px 16px;
+      padding: 10px 14px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #166534;
+    }
+    .file-info.visible { display: flex; }
+    .file-info .file-name { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-info .remove-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #166534;
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* ── Botón de envío ───────────────────────────────────────────────── */
+    .send-row {
+      padding: 0 24px 24px;
+      display: flex;
+      gap: 10px;
+    }
+    .btn-send {
+      flex: 1;
+      background: var(--color-primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-send:hover:not(:disabled) { background: #2d2d4e; }
+    .btn-send:disabled { opacity: 0.45; cursor: default; }
+    .btn-clear {
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 13px 18px;
+      font-size: 0.88rem;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .btn-clear:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+    /* ── Spinner ──────────────────────────────────────────────────────── */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .btn-send.loading .spinner { display: block; }
+    .btn-send.loading .btn-label { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Divisor ──────────────────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--color-border);
+      margin: 0 24px;
+    }
+
+    /* ── Zona de resultados ───────────────────────────────────────────── */
+    .result-zone {
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .result-zone.visible { display: flex; }
+
+    .result-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-muted);
+    }
+
+    .result-content {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--color-text);
+    }
+
+    /* ── Tabla generada por el agente ─────────────────────────────────── */
+    .result-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .result-content th {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .result-content td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: top;
+    }
+    .result-content tr:last-child td { border-bottom: none; }
+    .result-content tr:nth-child(even) td { background: #f9fafb; }
+
+    /* ── Mensaje de error ─────────────────────────────────────────────── */
+    .result-error {
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #991b1b;
+      font-size: 0.9rem;
+    }
+
+    /* ── Pie ──────────────────────────────────────────────────────────── */
+    .footer-note {
+      margin-top: 20px;
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .header h1 { font-size: 1.4rem; }
+      .upload-zone { padding: 28px 16px; }
+      .result-content th, .result-content td { padding: 7px 8px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Cabecera ──────────────────────────────────────────────────────── -->
+  <header class="header">
+    <span class="badge">Anguila.AI</span>
+    <h1>Agente de Facturación</h1>
+    <p>Sube tu factura en PDF o imagen y extrae todos sus datos automáticamente en segundos.</p>
+  </header>
+
+  <!-- ── Chat fijo ─────────────────────────────────────────────────────── -->
+  <main class="chat-container" role="main">
+
+    <!-- Zona de subida -->
+    <div class="upload-zone" id="uploadZone" role="button" aria-label="Subir factura">
+      <input type="file" id="fileInput" accept=".pdf,image/jpeg,image/png,image/webp" aria-label="Seleccionar archivo" />
+      <span class="upload-icon">📄</span>
+      <p><strong>Haz clic o arrastra tu factura aquí</strong><br>PDF, JPEG, PNG o WebP — máximo 10 MB</p>
+    </div>
+
+    <!-- Info archivo seleccionado -->
+    <div class="file-info" id="fileInfo">
+      <span>📎</span>
+      <span class="file-name" id="fileName">—</span>
+      <button class="remove-btn" id="removeFile" title="Quitar archivo" aria-label="Quitar archivo">✕</button>
+    </div>
+
+    <!-- Botones -->
+    <div class="send-row">
+      <button class="btn-send" id="sendBtn" disabled>
+        <div class="spinner"></div>
+        <span class="btn-label">Analizar factura</span>
+      </button>
+      <button class="btn-clear" id="clearBtn" title="Limpiar resultado">Limpiar</button>
+    </div>
+
+    <!-- Resultado -->
+    <div class="divider" id="divider" style="display:none"></div>
+    <div class="result-zone" id="resultZone" aria-live="polite">
+      <span class="result-label">Resultado</span>
+      <div class="result-content" id="resultContent"></div>
+    </div>
+
+  </main>
+
+  <p class="footer-note">Los documentos se procesan de forma segura y no se almacenan.</p>
+
+  <script>
+    // ── Config ──────────────────────────────────────────────────────────────
+    const API_URL = window.FACTURACION_API_URL || "http://178.104.155.156/facturacion/analizar";
+
+    // ── Referencias DOM ──────────────────────────────────────────────────────
+    const uploadZone  = document.getElementById("uploadZone");
+    const fileInput   = document.getElementById("fileInput");
+    const fileInfo    = document.getElementById("fileInfo");
+    const fileName    = document.getElementById("fileName");
+    const removeFile  = document.getElementById("removeFile");
+    const sendBtn     = document.getElementById("sendBtn");
+    const clearBtn    = document.getElementById("clearBtn");
+    const resultZone  = document.getElementById("resultZone");
+    const resultContent = document.getElementById("resultContent");
+    const divider     = document.getElementById("divider");
+
+    let selectedFile = null;
+
+    // ── Drag & Drop ──────────────────────────────────────────────────────────
+    uploadZone.addEventListener("dragover", (e) => { e.preventDefault(); uploadZone.classList.add("drag-over"); });
+    uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("drag-over"));
+    uploadZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove("drag-over");
+      const file = e.dataTransfer.files[0];
+      if (file) setFile(file);
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files[0]) setFile(fileInput.files[0]);
+    });
+
+    // ── Gestión de archivo ───────────────────────────────────────────────────
+    function setFile(file) {
+      selectedFile = file;
+      fileName.textContent = file.name;
+      fileInfo.classList.add("visible");
+      sendBtn.disabled = false;
+    }
+
+    function clearFile() {
+      selectedFile = null;
+      fileInput.value = "";
+      fileInfo.classList.remove("visible");
+      sendBtn.disabled = true;
+    }
+
+    removeFile.addEventListener("click", clearFile);
+
+    // ── Limpiar resultado ────────────────────────────────────────────────────
+    clearBtn.addEventListener("click", () => {
+      clearFile();
+      resultZone.classList.remove("visible");
+      divider.style.display = "none";
+      resultContent.innerHTML = "";
+    });
+
+    // ── Envío ────────────────────────────────────────────────────────────────
+    sendBtn.addEventListener("click", analyze);
+
+    async function analyze() {
+      if (!selectedFile) return;
+
+      // Estado de carga
+      sendBtn.disabled = true;
+      sendBtn.classList.add("loading");
+
+      // Limpiar resultado anterior
+      resultZone.classList.remove("visible");
+      divider.style.display = "none";
+      resultContent.innerHTML = "";
+
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+
+      try {
+        const res = await fetch(API_URL, { method: "POST", body: formData });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        showResult(data.reply || "Sin respuesta del servidor.");
+      } catch (err) {
+        showError("No se ha podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.");
+        console.error("[Facturación]", err);
+      } finally {
+        sendBtn.classList.remove("loading");
+        sendBtn.disabled = false;
+      }
+    }
+
+    // ── Mostrar resultado ────────────────────────────────────────────────────
+    function showResult(html) {
+      divider.style.display = "block";
+      resultContent.innerHTML = html;   // El agente devuelve HTML con la tabla
+      resultZone.classList.add("visible");
+      resultZone.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function showError(msg) {
+      divider.style.display = "block";
+      resultContent.innerHTML = `<div class="result-error">⚠️ ${msg}</div>`;
+      resultZone.classList.add("visible");
+    }
+  </script>
+
+</body>
+</html>
